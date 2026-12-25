@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0b0e">
+<meta name="description" content="Daily Tap — Sfida del Millimetro. 10 round, una sfida al giorno, uguale per tutti.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Daily Tap — Sfida del Millimetro</title>
+<script>
+/* Il manifest viene collegato solo via HTTP(S): aprendolo come file locale (file://) Chrome bloccherebbe la richiesta per CORS. */
+if (/^https?:$/.test(location.protocol)) { var ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.webmanifest'; document.head.appendChild(ml); }
+</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --panel: #141418;
+    --panel-2: #1c1c22;
+    --line: #2a2a32;
+    --text: #f4f1ea;
+    --muted: #9a968c;
+    --gold: #e3c27a;
+    --gold-deep: #c5a567;
+    --green: #3ddc97;
+    --blue: #4ea1ff;
+    --coral: #ff6b5a;
+    --wa: #25d366;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+    overscroll-behavior: none;
+  }
+  #app {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 12px) calc(var(--safe-b) + 10px) calc(var(--safe-l) + 12px);
+    max-width: 560px; margin: 0 auto;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; height: 48px; flex: 0 0 auto; }
+  .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; min-width: 96px; }
+  .hud-right { justify-content: flex-end; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px; font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: .02em;
+  }
+  .chip.gold { color: var(--gold); }
+  #roundChip { font-size: 18px; }
+  #scoreChip { font-size: 18px; min-width: 64px; justify-content: center; }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .icon-btn:active, .btn:active { transform: scale(.96); }
+  #stage { position: relative; flex: 1 1 auto; min-height: 0; }
+  canvas#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; }
+  .overlay {
+    position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 12px; text-align: center;
+    background: radial-gradient(120% 80% at 50% 30%, rgba(28,28,34,.92), rgba(11,11,14,.97));
+    overflow-y: auto;
+  }
+  .overlay.show { display: flex; }
+  .logo { width: 92px; height: 92px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: .14em; font-weight: 800; }
+  h1 span { color: var(--gold); }
+  .big-num { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .big-num small { font-size: 26px; color: var(--muted); font-weight: 700; margin-left: 4px; }
+  .sub { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .sub b { color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(5, 40px); gap: 7px; justify-content: center; }
+  .grid i { width: 40px; height: 40px; border-radius: 7px; display: block; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+  .ad-box { white-space: nowrap; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .btn {
+    border: 0; border-radius: 16px; padding: 14px 22px; font-size: 17px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px;
+    color: #0b0b0e; background: var(--gold); font-family: inherit;
+    transition: transform .08s ease;
+  }
+  .btn svg { width: 22px; height: 22px; flex: 0 0 auto; }
+  .btn.play { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 0 8px rgba(227,194,122,.12), 0 0 40px rgba(227,194,122,.35); }
+  .btn.play svg { width: 42px; height: 42px; }
+  .btn.wa { background: var(--wa); color: #062b14; width: 100%; max-width: 380px; }
+  .btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+  .btn.coral { background: transparent; color: var(--coral); border: 1.5px solid var(--coral); }
+  .btn.small { min-height: 44px; padding: 10px 16px; font-size: 15px; border-radius: 12px; }
+  .row { display: flex; gap: 10px; width: 100%; max-width: 380px; justify-content: center; }
+  .row .btn { flex: 1; }
+  .legend { display: flex; gap: 12px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .countdown { font-variant-numeric: tabular-nums; font-size: 22px; letter-spacing: .08em; font-weight: 700; }
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(0,0,0,.66); display: none; align-items: center; justify-content: center; z-index: 20; padding: 20px;
+  }
+  .modal-back.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 380px; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+    display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center;
+  }
+  .modal h2 { margin: 0; font-size: 20px; }
+  .modal p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 3px 10px; }
+  .ad-box {
+    width: 100%; height: 150px; border-radius: 14px; border: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+    background: repeating-linear-gradient(45deg, #17171c, #17171c 10px, #1b1b21 10px, #1b1b21 20px);
+    font-weight: 800; font-size: 20px;
+  }
+  .ad-box small { color: var(--muted); font-weight: 600; }
+  .chance-bar { position: absolute; left: 0; right: 0; bottom: 8px; display: none; justify-content: center; gap: 10px; padding: 0 8px; }
+  .chance-bar.show { display: flex; }
+  .toast {
+    position: absolute; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--text); color: #0b0b0e;
+    padding: 8px 14px; border-radius: 999px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .footer-note { font-size: 12px; color: var(--muted); }
+  @media (max-height: 620px) { .big-num { font-size: 48px; } .logo { width: 64px; height: 64px; } h1 { font-size: 24px; } .overlay { gap: 10px; } }
+</style>
+</head>
+<body>
+<div hidden aria-hidden="true">
+  <button id="noAdsBtn" type="button" tabindex="-1"></button>
+  <button id="noAdsBtn2" type="button" tabindex="-1"></button>
+  <div id="noAdsModal"></div>
+  <b id="noAdsState"></b>
+  <button id="noAdsSimulate" type="button" tabindex="-1"></button>
+  <button id="noAdsReset" type="button" tabindex="-1"></button>
+  <button id="noAdsClose" type="button" tabindex="-1"></button>
+</div>
+
+<div id="app">
+  <header>
+    <div class="hud-left"><span class="chip gold" id="challengeChip">#—</span></div>
+    <div class="chip" id="roundChip">—/10</div>
+    <div class="hud-right">
+      <span class="chip" id="scoreChip">0</span>
+      <button class="icon-btn" id="muteBtn" aria-label="Audio" title="Audio"></button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" aria-label="Daily Tap"></canvas>
+
+    <section class="overlay show" id="homeScreen">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#4ea1ff" stroke-width="3" opacity=".55"/>
+        <circle cx="50" cy="50" r="31" fill="none" stroke="#3ddc97" stroke-width="4" opacity=".8"/>
+        <circle cx="50" cy="50" r="17" fill="none" stroke="#e3c27a" stroke-width="5"/>
+        <circle cx="50" cy="50" r="5" fill="#fff4d6"/>
+        <rect x="48.5" y="2" width="3" height="22" rx="1.5" fill="#fff"/>
+      </svg>
+      <h1>DAILY <span>TAP</span></h1>
+      <div class="sub"><b id="homeChallenge">#—</b><span>◎ mm</span></div>
+      <div class="legend">
+        <span><i style="background:var(--gold)"></i>0.0–0.5</span>
+        <span><i style="background:var(--green)"></i>≤2.0</span>
+        <span><i style="background:var(--blue)"></i>≤4.0</span>
+        <span><i style="background:var(--coral)"></i>&gt;4.0</span>
+      </div>
+      <button class="btn play" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      <div class="sub" id="homeStats"></div>
+      <div class="row" id="homeDoneRow" style="display:none">
+        <button class="btn ghost" id="homeResultBtn" aria-label="Risultato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg></button>
+        <button class="btn ghost" id="practiceBtn" aria-label="Allenamento">∞</button>
+      </div>
+      <div class="sub"><span>⏳</span><span class="countdown" id="homeCountdown">--:--:--</span></div>
+    </section>
+
+    <section class="overlay" id="resultScreen">
+      <div class="sub"><b id="resChallenge">#—</b><span id="resMode"></span></div>
+      <div class="big-num" id="resScore">0<small>/1000</small></div>
+      <div class="sub"><span>Ø</span><b id="resAvg">0.0 mm</b><span id="resBest"></span></div>
+      <div class="grid" id="resGrid" role="img"></div>
+      <button class="btn wa" id="waBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+        Sfida un amico su WhatsApp
+      </button>
+      <div class="row">
+        <button class="btn ghost" id="copyBtn" aria-label="Copia">
+          <svg viewBox="0 0 24 24" id="copyIcon"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        </button>
+        <button class="btn ghost" id="practiceBtn2" aria-label="Allenamento">∞</button>
+        <button class="btn ghost" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg></button>
+      </div>
+      <div class="sub"><span>⏳</span><span class="countdown" id="resCountdown">--:--:--</span></div>
+    </section>
+
+    <div class="chance-bar" id="chanceBar">
+      <button class="btn coral" id="chanceBtn">▶ 1 seconda chance</button>
+      <button class="btn ghost" id="chanceSkip" aria-label="Continua">➜</button>
+    </div>
+    <div class="toast" id="toast">✓</div>
+  </div>
+</div>
+
+<div class="modal-back" id="adModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="ad-box"><div>Seconda chance — <span id="adCount">2</span>s</div></div>
+  </div>
+</div>
+
+
+
+<script>
+/* === DAILY_TAP_CORE_START === */
+/* Daily Tap — logica pura (nessun DOM): PRNG UTC, round giornalieri, moto, precisione mm, punteggio, griglia, condivisione. */
+(function (root) {
+  'use strict';
+
+  var EPOCH_UTC_MS = Date.UTC(2026, 0, 1); // Sfida #1 = 2026-01-01 UTC
+  var DAY_MS = 86400000;
+  var ROUNDS_PER_DAY = 10;
+  var TRACK_MM = 20;          // la barra rappresenta 20.0 mm da bordo a bordo
+  var GOLD_MM = 0.5;          // <= 0.5 mm  -> oro
+  var GREEN_MM = 2.0;         // <= 2.0 mm  -> verde
+  var BLUE_MM = 4.0;          // <= 4.0 mm  -> blu (colpito); > 4.0 mm -> miss
+  var MISS_MM = BLUE_MM;
+  var PERFECT_MM = 0.05;      // mostrato come 0.0 mm
+  var MAX_ROUND_SCORE = 100;
+  var SCORE_EXPONENT = 1.5;
+  var PATTERNS = ['bounce', 'sine', 'pulse', 'accel'];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function utcDateKey(date) {
+    var d = date || new Date();
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  function parseDateKey(key) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key));
+    if (!m) throw new Error('Data non valida: ' + key);
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var ms = Date.UTC(y, mo - 1, d);
+    var back = new Date(ms);
+    if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) {
+      throw new Error('Data inesistente: ' + key);
+    }
+    return ms;
+  }
+
+  function challengeNumber(key) {
+    return Math.round((parseDateKey(key) - EPOCH_UTC_MS) / DAY_MS) + 1;
+  }
+
+  function previousDateKey(key) {
+    return utcDateKey(new Date(parseDateKey(key) - DAY_MS));
+  }
+
+  function msUntilNextUtcMidnight(now) {
+    var d = now || new Date();
+    var next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+    return next - d.getTime();
+  }
+
+  function formatCountdown(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
+  }
+
+  // FNV-1a 32 bit sulla stringa "daily-tap|YYYY-MM-DD"
+  function hashSeed(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(a) {
+    a = a >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function round6(x) { return Math.round(x * 1e6) / 1e6; }
+
+  function generateRounds(seedKey) {
+    var rng = mulberry32(hashSeed('daily-tap|' + seedKey));
+    var rounds = [];
+    for (var i = 0; i < ROUNDS_PER_DAY; i++) {
+      var d = i / (ROUNDS_PER_DAY - 1); // 0 .. 1 progressione
+      var pool = i < 2 ? ['bounce'] : i < 4 ? ['bounce', 'sine'] : i < 7 ? ['bounce', 'sine', 'pulse'] : PATTERNS;
+      var pattern = pool[Math.floor(rng() * pool.length)];
+      var speed = (0.32 + 0.62 * d) * (0.94 + 0.12 * rng());          // attraversamenti/secondo
+      var margin = 0.04 + 0.05 * d;
+      var halfSpan = (0.46 - 0.10 * d) * (0.95 + 0.05 * rng());        // ampiezza del moto
+      var target = 0.5 + (rng() - 0.5) * (0.04 + 0.40 * d);            // posizione bersaglio
+      var phase = rng();
+      var pulseAmp = pattern === 'pulse' ? 0.10 + 0.12 * rng() : 0;
+      var pulseHz = pattern === 'pulse' ? 0.8 + 1.2 * rng() : 0;
+      var accel = pattern === 'accel' ? 0.10 + 0.15 * d + 0.05 * rng() : 0;
+      // il bersaglio resta sempre dentro la corsa dell'indicatore, con margine
+      var lo = Math.max(margin, target - halfSpan);
+      var hi = Math.min(1 - margin, target + halfSpan);
+      if (target - lo < 0.12) lo = Math.max(margin, target - 0.12);
+      if (hi - target < 0.12) hi = Math.min(1 - margin, target + 0.12);
+      rounds.push({
+        index: i,
+        pattern: pattern,
+        speed: round6(speed),
+        phase: round6(phase),
+        lo: round6(lo),
+        hi: round6(hi),
+        target: round6(target),
+        pulseAmp: round6(pulseAmp),
+        pulseHz: round6(pulseHz),
+        accel: round6(accel),
+        timeoutSec: round6(6.0 - 1.5 * d)
+      });
+    }
+    return rounds;
+  }
+
+  function generateDailyRounds(key) {
+    parseDateKey(key);
+    return generateRounds(key);
+  }
+
+  function triangle(phase) {
+    var f = phase - Math.floor(phase);
+    return f < 0.5 ? f * 2 : 2 - f * 2;
+  }
+
+  // Posizione normalizzata [0,1] dell'indicatore dopo t secondi di round.
+  function indicatorPosition(r, t) {
+    if (!(t > 0)) t = 0;
+    var phase;
+    if (r.pattern === 'accel') {
+      phase = r.phase + r.speed * t * (1 + r.accel * t);
+    } else if (r.pattern === 'pulse') {
+      phase = r.phase + r.speed * t + r.pulseAmp * Math.sin(2 * Math.PI * r.pulseHz * t);
+    } else {
+      phase = r.phase + r.speed * t;
+    }
+    var u = r.pattern === 'sine' ? 0.5 - 0.5 * Math.cos(2 * Math.PI * phase) : triangle(phase);
+    var p = r.lo + u * (r.hi - r.lo);
+    return Math.min(1, Math.max(0, p));
+  }
+
+  function deviationMm(pos, target) {
+    return Math.abs(pos - target) * TRACK_MM;
+  }
+
+  function displayMm(mm) {
+    var v = Math.round(mm * 10) / 10;
+    return (v < PERFECT_MM ? 0 : v).toFixed(1);
+  }
+
+  function tierOf(mm) {
+    if (!(mm >= 0)) mm = 0;
+    if (mm <= GOLD_MM) return 'gold';
+    if (mm <= GREEN_MM) return 'green';
+    if (mm <= BLUE_MM) return 'blue';
+    return 'miss';
+  }
+
+  var TIER_EMOJI = { gold: '\uD83D\uDFE8', green: '\uD83D\uDFE9', blue: '\uD83D\uDFE6', miss: '\uD83D\uDFE5' };
+
+  function roundScore(mm) {
+    if (!(mm >= 0)) mm = 0;
+    if (mm > MISS_MM) return 0;
+    if (mm < PERFECT_MM) return MAX_ROUND_SCORE;
+    var s = Math.round(MAX_ROUND_SCORE * Math.pow(1 - mm / MISS_MM, SCORE_EXPONENT));
+    return Math.min(MAX_ROUND_SCORE, Math.max(1, s));
+  }
+
+  // Valuta un tap: posizione indicatore -> risultato round completo.
+  function evaluateTap(round, pos) {
+    var mm = deviationMm(pos, round.target);
+    return { pos: pos, mm: mm, mmText: displayMm(mm), tier: tierOf(mm), score: roundScore(mm), timeout: false };
+  }
+
+  function timeoutResult(round) {
+    return { pos: null, mm: null, mmText: '\u2014', tier: 'miss', score: 0, timeout: true };
+  }
+
+  function totalScore(results) {
+    var t = 0;
+    for (var i = 0; i < results.length; i++) t += results[i].score | 0;
+    return Math.min(1000, Math.max(0, t));
+  }
+
+  // Media mm: i timeout contano come MISS_MM + 1 (fuori bersaglio).
+  function averageMm(results) {
+    if (!results.length) return 0;
+    var s = 0;
+    for (var i = 0; i < results.length; i++) s += results[i].timeout ? MISS_MM + 1 : results[i].mm;
+    return s / results.length;
+  }
+
+  function emojiGrid(results) {
+    return results.map(function (r) { return TIER_EMOJI[r.tier] || TIER_EMOJI.miss; }).join('');
+  }
+
+  function shareText(info) {
+    var lines = [];
+    lines.push('\uD83C\uDFAF Daily Tap #' + info.challenge + (info.practice ? ' \u221E' : ''));
+    lines.push(info.score + '/1000 \u00B7 \u00D8 ' + displayMm(info.avgMm) + ' mm');
+    var grid = info.grid;
+    // griglia su due righe da 5, stile Wordle compatto
+    var chars = Array.from(grid);
+    lines.push(chars.slice(0, 5).join(''));
+    if (chars.length > 5) lines.push(chars.slice(5).join(''));
+    if (info.url) lines.push(info.url);
+    return lines.join('\n');
+  }
+
+  function whatsappUrl(text) {
+    return 'https://wa.me/?text=' + encodeURIComponent(text);
+  }
+
+  // Serie (streak): giorni UTC consecutivi con daily completata.
+  function nextStreak(prev, todayKey) {
+    var streak = prev && prev.streak ? prev.streak : 0;
+    var last = prev && prev.lastDailyDate ? prev.lastDailyDate : null;
+    if (last === todayKey) return streak || 1;
+    if (last && previousDateKey(todayKey) === last) return streak + 1;
+    return 1;
+  }
+
+  function visibleStreak(saved, todayKey) {
+    if (!saved || !saved.lastDailyDate) return 0;
+    if (saved.lastDailyDate === todayKey || saved.lastDailyDate === previousDateKey(todayKey)) return saved.streak || 0;
+    return 0;
+  }
+
+  root.DailyTapCore = {
+    EPOCH_UTC_MS: EPOCH_UTC_MS,
+    ROUNDS_PER_DAY: ROUNDS_PER_DAY,
+    TRACK_MM: TRACK_MM,
+    GOLD_MM: GOLD_MM,
+    GREEN_MM: GREEN_MM,
+    BLUE_MM: BLUE_MM,
+    MISS_MM: MISS_MM,
+    PERFECT_MM: PERFECT_MM,
+    TIER_EMOJI: TIER_EMOJI,
+    utcDateKey: utcDateKey,
+    parseDateKey: parseDateKey,
+    challengeNumber: challengeNumber,
+    previousDateKey: previousDateKey,
+    msUntilNextUtcMidnight: msUntilNextUtcMidnight,
+    formatCountdown: formatCountdown,
+    hashSeed: hashSeed,
+    mulberry32: mulberry32,
+    generateRounds: generateRounds,
+    generateDailyRounds: generateDailyRounds,
+    indicatorPosition: indicatorPosition,
+    deviationMm: deviationMm,
+    displayMm: displayMm,
+    tierOf: tierOf,
+    roundScore: roundScore,
+    evaluateTap: evaluateTap,
+    timeoutResult: timeoutResult,
+    totalScore: totalScore,
+    averageMm: averageMm,
+    emojiGrid: emojiGrid,
+    shareText: shareText,
+    whatsappUrl: whatsappUrl,
+    nextStreak: nextStreak,
+    visibleStreak: visibleStreak
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+/* === DAILY_TAP_CORE_END === */
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = globalThis.DailyTapCore;
+  var STORE_KEY = 'dailyTap.v1';
+
+  // ---------- storage ----------
+  function loadStore() {
+    try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* storage non disponibile */ }
+  }
+  var store = loadStore();
+  store.days = store.days || {};
+  store.muted = !!store.muted;
+  store.noAds = !!store.noAds;
+  store.best = store.best || 0;
+  store.practiceBest = store.practiceBest || 0;
+
+  // ---------- DOM ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('game'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+
+  // ---------- audio (sintetizzato, nessun file) ----------
+  var audioCtx = null;
+  function ensureAudio() {
+    if (store.muted) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, dur, type, gain, delay) {
+    var ac = ensureAudio(); if (!ac) return;
+    var t0 = ac.currentTime + (delay || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.18, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function soundFor(tier) {
+    if (tier === 'gold') { tone(880, .12, 'triangle', .2); tone(1320, .18, 'triangle', .16, .07); tone(1760, .22, 'sine', .1, .14); }
+    else if (tier === 'green') { tone(660, .14, 'triangle', .18); tone(880, .16, 'triangle', .12, .06); }
+    else if (tier === 'blue') { tone(440, .14, 'sine', .16); }
+    else { tone(160, .25, 'sawtooth', .12); }
+  }
+  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  var COPY_SVG = "<svg viewBox=\"0 0 24 24\" id=\"copyIcon\"><path fill=\"currentColor\" d=\"M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z\"/></svg>";
+  var CHECK_SVG = "<svg viewBox=\"0 0 24 24\" id=\"copyIcon\"><path fill=\"currentColor\" d=\"M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z\"/></svg>";
+  var ICON_SOUND_ON = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  var ICON_SOUND_OFF = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>';
+  function renderMute() { $('muteBtn').innerHTML = store.muted ? ICON_SOUND_OFF : ICON_SOUND_ON; }
+
+  // ---------- stato partita ----------
+  var G = {
+    screen: 'home',      // home | play | result
+    mode: 'daily',       // daily | practice
+    dateKey: C.utcDateKey(),
+    seedKey: '',
+    challenge: 0,
+    rounds: [],
+    idx: 0,
+    results: [],
+    phase: 'idle',       // intro | run | frozen | chance
+    phaseT: 0,
+    roundT: 0,
+    pos: 0,
+    last: null,
+    secondChanceUsed: false,
+    particles: [],
+    flash: 0,
+    shake: 0
+  };
+
+  function todayKey() { return C.utcDateKey(new Date()); }
+
+  function refreshDay() {
+    var k = todayKey();
+    if (k !== G.dateKey && G.screen !== 'play') { G.dateKey = k; showHome(); }
+    else G.dateKey = k;
+  }
+
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 3);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function () { setTimeout(resize, 150); });
+
+  // ---------- schermate ----------
+  function setScreen(name) {
+    G.screen = name;
+    $('homeScreen').classList.toggle('show', name === 'home');
+    $('resultScreen').classList.toggle('show', name === 'result');
+    if (name !== 'play') hideChance();
+  }
+
+  function statsHtml() {
+    var st = C.visibleStreak(store, G.dateKey);
+    return '<span>🔥 <b>' + st + '</b></span><span>★ <b>' + (store.best || 0) + '</b></span>' +
+      (store.practiceBest ? '<span>∞ ★ <b>' + store.practiceBest + '</b></span>' : '');
+  }
+
+  function showHome() {
+    refreshDaySilent();
+    G.challenge = C.challengeNumber(G.dateKey);
+    $('challengeChip').textContent = '#' + G.challenge;
+    $('homeChallenge').textContent = '#' + G.challenge;
+    $('roundChip').textContent = '—/10';
+    var done = store.days[G.dateKey];
+    $('scoreChip').textContent = done ? done.score : 0;
+    $('homeStats').innerHTML = statsHtml();
+    $('playBtn').style.display = done ? 'none' : '';
+    $('homeDoneRow').style.display = done ? 'flex' : 'none';
+    $('noAdsBtn').style.display = store.noAds ? 'none' : '';
+    setScreen('home');
+  }
+  function refreshDaySilent() { G.dateKey = todayKey(); }
+
+  function startGame(mode) {
+    refreshDaySilent();
+    G.mode = mode;
+    G.challenge = C.challengeNumber(G.dateKey);
+    if (mode === 'daily') {
+      if (store.days[G.dateKey]) { showResult(store.days[G.dateKey], 'daily'); return; }
+      G.seedKey = G.dateKey;
+      G.rounds = C.generateDailyRounds(G.dateKey);
+    } else {
+      G.seedKey = 'practice-' + Date.now() + '-' + Math.floor(Math.random() * 1e9);
+      G.rounds = C.generateRounds(G.seedKey);
+    }
+    G.idx = 0; G.results = []; G.secondChanceUsed = false; G.last = null; G.particles = [];
+    $('challengeChip').textContent = '#' + G.challenge + (mode === 'practice' ? ' ∞' : '');
+    $('scoreChip').textContent = '0';
+    setScreen('play');
+    beginRound();
+  }
+
+  function beginRound() {
+    G.phase = 'intro'; G.phaseT = 0; G.roundT = 0; G.last = null;
+    G.pos = C.indicatorPosition(G.rounds[G.idx], 0);
+    $('roundChip').textContent = (G.idx + 1) + '/10';
+    hideChance();
+  }
+
+  function stopRound(timedOut) {
+    if (G.phase !== 'run') return;
+    var r = G.rounds[G.idx];
+    var res = timedOut ? C.timeoutResult(r) : C.evaluateTap(r, C.indicatorPosition(r, G.roundT));
+    G.last = res;
+    G.pos = timedOut ? G.pos : res.pos;
+    G.phase = 'frozen'; G.phaseT = 0;
+    soundFor(res.tier);
+    if (res.tier === 'gold') { vibrate([12, 30, 18]); burst(res.tier); G.flash = 1; }
+    else if (res.tier === 'miss') { vibrate([40, 40, 40]); G.shake = 1; }
+    else { vibrate(14); burst(res.tier); }
+  }
+
+  function commitRound() {
+    G.results.push(G.last);
+    $('scoreChip').textContent = C.totalScore(G.results);
+    if (G.idx + 1 >= C.ROUNDS_PER_DAY) finishGame();
+    else { G.idx++; beginRound(); }
+  }
+
+  function afterFreeze() {
+    if (G.last.tier === 'miss' && !G.secondChanceUsed) {
+      G.phase = 'chance';
+      $('chanceBar').classList.add('show');
+      return;
+    }
+    commitRound();
+  }
+
+  function hideChance() { $('chanceBar').classList.remove('show'); }
+
+  function finishGame() {
+    var score = C.totalScore(G.results);
+    var entry = {
+      dateKey: G.dateKey, challenge: G.challenge, mode: G.mode, seedKey: G.seedKey,
+      score: score, avgMm: C.averageMm(G.results), grid: C.emojiGrid(G.results),
+      results: G.results.map(function (r) { return { mm: r.mm, mmText: r.mmText, tier: r.tier, score: r.score, timeout: r.timeout }; }),
+      secondChanceUsed: G.secondChanceUsed, completedAt: new Date().toISOString()
+    };
+    if (G.mode === 'daily') {
+      store.streak = C.nextStreak({ streak: store.streak, lastDailyDate: store.lastDailyDate }, G.dateKey);
+      store.lastDailyDate = G.dateKey;
+      store.days[G.dateKey] = entry;
+      if (score > store.best) store.best = score;
+    } else if (score > store.practiceBest) {
+      store.practiceBest = score;
+    }
+    saveStore();
+    showResult(entry, G.mode);
+  }
+
+  var currentShare = null;
+  function showResult(entry, mode) {
+    G.mode = mode;
+    $('resChallenge').textContent = '#' + entry.challenge;
+    $('resMode').textContent = mode === 'practice' ? '∞' : '';
+    $('challengeChip').textContent = '#' + entry.challenge + (mode === 'practice' ? ' ∞' : '');
+    $('resScore').innerHTML = entry.score + '<small>/1000</small>';
+    $('resAvg').textContent = C.displayMm(entry.avgMm) + ' mm';
+    $('resBest').innerHTML = '★ <b>' + (mode === 'practice' ? store.practiceBest : store.best) + '</b> · 🔥 <b>' + C.visibleStreak(store, G.dateKey) + '</b>';
+    var TILE = { '\uD83D\uDFE8': '#f5c542', '\uD83D\uDFE9': '#3ddc6e', '\uD83D\uDFE6': '#3d8bff', '\uD83D\uDFE5': '#f0503c' };
+    $('resGrid').setAttribute('data-grid', entry.grid);
+    $('resGrid').setAttribute('aria-label', entry.grid);
+    $('resGrid').innerHTML = Array.from(entry.grid).map(function (ch) { return '<i style="background:' + (TILE[ch] || '#f0503c') + '"></i>'; }).join('');
+    $('roundChip').textContent = '10/10';
+    $('scoreChip').textContent = entry.score;
+    $('practiceBtn2').style.display = store.days[G.dateKey] ? '' : 'none';
+    $('noAdsBtn2').style.display = store.noAds ? 'none' : '';
+    $('copyBtn').innerHTML = COPY_SVG;
+    var url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
+    var text = C.shareText({ challenge: entry.challenge, score: entry.score, avgMm: entry.avgMm, grid: entry.grid, practice: mode === 'practice', url: url });
+    currentShare = { text: text, url: C.whatsappUrl(text) };
+    setScreen('result');
+  }
+
+  // ---------- input ----------
+  function onTap() {
+    if (G.screen !== 'play') return;
+    if (G.phase === 'run') stopRound(false);
+  }
+  canvas.addEventListener('pointerdown', function (e) { if (e.button !== undefined && e.button !== 0) return; e.preventDefault(); ensureAudio(); onTap(); });
+  window.addEventListener('keydown', function (e) {
+    if (e.repeat) return;
+    if (e.code === 'Space' || e.code === 'Enter') {
+      if (G.screen === 'play') { e.preventDefault(); ensureAudio(); onTap(); }
+      else if (G.screen === 'home' && !store.days[todayKey()] && !$('adModal').classList.contains('show') && !$('noAdsModal').classList.contains('show')) { e.preventDefault(); startGame('daily'); }
+    }
+  });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+
+  $('playBtn').addEventListener('click', function () { ensureAudio(); startGame('daily'); });
+  $('practiceBtn').addEventListener('click', function () { ensureAudio(); startGame('practice'); });
+  $('practiceBtn2').addEventListener('click', function () { ensureAudio(); startGame('practice'); });
+  $('homeResultBtn').addEventListener('click', function () { var d = store.days[todayKey()]; if (d) showResult(d, 'daily'); });
+  $('homeBtn').addEventListener('click', showHome);
+  $('muteBtn').addEventListener('click', function () { store.muted = !store.muted; saveStore(); renderMute(); if (!store.muted) tone(660, .08, 'sine', .12); });
+  $('chanceSkip').addEventListener('click', function () { if (G.phase === 'chance') { hideChance(); commitRound(); } });
+  $('chanceBtn').addEventListener('click', function () {
+    if (G.phase !== 'chance') return;
+    window.DailyTapHooks.requestRewardedAd().then(function (r) {
+      if (r && r.rewarded && G.phase === 'chance') {
+        G.secondChanceUsed = true;
+        hideChance();
+        beginRound(); // stesso round, stessi parametri
+      }
+    });
+  });
+
+  $('waBtn').addEventListener('click', function () {
+    if (!currentShare) return;
+    window.open(currentShare.url, '_blank', 'noopener');
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  $('copyBtn').addEventListener('click', function () {
+    if (!currentShare) return;
+    var text = currentShare.text;
+    var done = function () { $('copyBtn').innerHTML = CHECK_SVG; toast(); vibrate(10); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); });
+    } else if (fallbackCopy(text)) done();
+  });
+  var toastT = null;
+  function toast() { var t = $('toast'); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 1100); }
+
+  $('noAdsBtn').addEventListener('click', function () { window.DailyTapHooks.purchaseNoAds(); });
+  $('noAdsBtn2').addEventListener('click', function () { window.DailyTapHooks.purchaseNoAds(); });
+  function renderNoAds() { $('noAdsState').textContent = store.noAds ? '✓ No Ads (simulato)' : 'Ads ON (simulato)'; }
+  $('noAdsSimulate').addEventListener('click', function () { store.noAds = true; saveStore(); renderNoAds(); });
+  $('noAdsReset').addEventListener('click', function () { store.noAds = false; saveStore(); renderNoAds(); });
+  $('noAdsClose').addEventListener('click', function () {
+    $('noAdsModal').classList.remove('show');
+    if (G.screen === 'home') showHome(); else if (G.screen === 'result') { $('noAdsBtn2').style.display = store.noAds ? 'none' : ''; }
+  });
+
+  // ---------- hook monetizzazione (PLACEHOLDER, zero rete) ----------
+  window.DailyTapHooks = {
+    placeholder: true,
+    requestRewardedAd: function () {
+      return new Promise(function (resolve) {
+        var modal = $('adModal');
+        modal.classList.add('show');
+        var left = 2;
+        $('adCount').textContent = left;
+        var iv = setInterval(function () {
+          left--;
+          $('adCount').textContent = Math.max(0, left);
+          if (left <= 0) {
+            clearInterval(iv);
+            modal.classList.remove('show');
+            resolve({ rewarded: true, placeholder: true, network: null });
+          }
+        }, 1000);
+      });
+    },
+    purchaseNoAds: function () {
+      renderNoAds();
+      $('noAdsModal').classList.add('show');
+      return Promise.resolve({ purchased: false, placeholder: true, simulatedNoAds: !!store.noAds, payment: null });
+    },
+    isNoAds: function () { return !!store.noAds; }
+  };
+
+  // ---------- rendering ----------
+  var COLORS = { gold: '#e3c27a', green: '#3ddc97', blue: '#4ea1ff', miss: '#ff6b5a' };
+
+  function geom() {
+    var pad = Math.max(18, W * 0.06);
+    var barW = W - pad * 2;
+    var barH = Math.max(26, Math.min(44, H * 0.06));
+    var y = H * 0.5;
+    return { x: pad, w: barW, h: barH, y: y };
+  }
+  function xOf(g, p) { return g.x + p * g.w; }
+
+  function burst(tier) {
+    var g = geom();
+    var cx = xOf(g, G.pos), cy = g.y;
+    var n = tier === 'gold' ? 26 : 12;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 220;
+      G.particles.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.6 + Math.random() * 0.4, age: 0, c: COLORS[tier] });
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function drawBackground() {
+    var grd = ctx.createRadialGradient(W / 2, H * 0.45, 10, W / 2, H * 0.5, Math.max(W, H) * 0.8);
+    grd.addColorStop(0, '#17171d'); grd.addColorStop(1, '#0b0b0e');
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawProgressDots() {
+    var n = C.ROUNDS_PER_DAY, size = Math.min(18, (W - 60) / n - 6), gap = 6;
+    var total = n * size + (n - 1) * gap, x0 = (W - total) / 2, y = Math.max(18, H * 0.06);
+    for (var i = 0; i < n; i++) {
+      var x = x0 + i * (size + gap);
+      var res = G.results[i];
+      ctx.fillStyle = res ? COLORS[res.tier] : (i === G.idx && G.screen === 'play' ? '#f4f1ea' : '#2a2a32');
+      roundRect(x, y, size, size, 4); ctx.fill();
+    }
+  }
+
+  function drawTrack() {
+    var g = geom();
+    var r = G.rounds[G.idx];
+    if (!r) return;
+    ctx.save();
+    if (G.shake > 0) ctx.translate((Math.random() - 0.5) * 10 * G.shake, 0);
+
+    // binario
+    roundRect(g.x, g.y - g.h / 2, g.w, g.h, g.h / 2);
+    ctx.fillStyle = '#1d1d24'; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = '#2e2e38'; ctx.stroke();
+
+    // zona di corsa
+    ctx.fillStyle = 'rgba(255,255,255,.04)';
+    ctx.fillRect(xOf(g, r.lo), g.y - g.h / 2, (r.hi - r.lo) * g.w, g.h);
+
+    // tacche millimetriche (1 mm = 1/20 della barra)
+    ctx.strokeStyle = 'rgba(255,255,255,.13)'; ctx.lineWidth = 1;
+    for (var k = 0; k <= C.TRACK_MM; k++) {
+      var x = xOf(g, k / C.TRACK_MM);
+      var tall = k % 5 === 0 ? 10 : 5;
+      ctx.beginPath(); ctx.moveTo(x, g.y + g.h / 2 + 4); ctx.lineTo(x, g.y + g.h / 2 + 4 + tall); ctx.stroke();
+    }
+
+    // zone concentriche attorno al bersaglio
+    var zones = [[C.BLUE_MM, 'rgba(78,161,255,.28)'], [C.GREEN_MM, 'rgba(61,220,151,.38)'], [C.GOLD_MM, 'rgba(227,194,122,.85)']];
+    ctx.save();
+    roundRect(g.x, g.y - g.h / 2, g.w, g.h, g.h / 2); ctx.clip();
+    for (var z = 0; z < zones.length; z++) {
+      var half = zones[z][0] / C.TRACK_MM * g.w;
+      ctx.fillStyle = zones[z][1];
+      ctx.fillRect(xOf(g, r.target) - half, g.y - g.h / 2, half * 2, g.h);
+    }
+    ctx.restore();
+
+    // bersaglio 0.0 mm
+    var tx = xOf(g, r.target);
+    ctx.strokeStyle = '#fff4d6'; ctx.lineWidth = 2;
+    ctx.shadowColor = '#e3c27a'; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.moveTo(tx, g.y - g.h / 2 - 16); ctx.lineTo(tx, g.y + g.h / 2 + 2); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e3c27a'; ctx.font = '700 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('0.0', tx, g.y - g.h / 2 - 54);
+
+    // indicatore luminoso
+    var px = xOf(g, G.pos);
+    var col = G.phase === 'frozen' || G.phase === 'chance' ? COLORS[G.last.tier] : '#ffffff';
+    ctx.shadowColor = col; ctx.shadowBlur = 18;
+    ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(px, g.y - g.h / 2 - 26); ctx.lineTo(px, g.y + g.h / 2 + 26); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(px, g.y - g.h / 2 - 36); ctx.lineTo(px - 7, g.y - g.h / 2 - 46); ctx.lineTo(px + 7, g.y - g.h / 2 - 46); ctx.closePath(); ctx.fill();
+
+    // risultato del round
+    if ((G.phase === 'frozen' || G.phase === 'chance') && G.last) {
+      var res = G.last;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = COLORS[res.tier];
+      ctx.font = '800 ' + Math.round(Math.min(72, W * 0.17)) + 'px system-ui, sans-serif';
+      var label = res.timeout ? '✕' : res.mmText;
+      ctx.fillText(label, W / 2, g.y - g.h / 2 - 100);
+      if (!res.timeout) {
+        ctx.font = '700 22px system-ui, sans-serif';
+        ctx.fillText('mm', W / 2, g.y - g.h / 2 - 74);
+      }
+      ctx.fillStyle = '#f4f1ea';
+      ctx.font = '800 30px system-ui, sans-serif';
+      ctx.fillText('+' + res.score, W / 2, g.y + g.h / 2 + 90);
+      // linea di scarto
+      if (!res.timeout) {
+        ctx.strokeStyle = COLORS[res.tier]; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(tx, g.y + g.h / 2 + 30); ctx.lineTo(px, g.y + g.h / 2 + 30); ctx.stroke();
+      }
+    } else if (G.phase === 'intro') {
+      ctx.fillStyle = 'rgba(244,241,234,' + Math.max(0, 1 - G.phaseT / 0.45).toFixed(3) + ')';
+      ctx.font = '800 40px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(G.idx + 1), W / 2, g.y - g.h / 2 - 80);
+    }
+
+    // barra tempo residuo
+    if (G.phase === 'run') {
+      var frac = Math.max(0, 1 - G.roundT / r.timeoutSec);
+      ctx.fillStyle = '#2a2a32'; roundRect(g.x, H - 26, g.w, 5, 2.5); ctx.fill();
+      ctx.fillStyle = frac < 0.25 ? '#ff6b5a' : '#c5a567';
+      roundRect(g.x, H - 26, Math.max(5, g.w * frac), 5, 2.5); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawParticles(dt) {
+    for (var i = G.particles.length - 1; i >= 0; i--) {
+      var p = G.particles[i];
+      p.age += dt;
+      if (p.age >= p.life) { G.particles.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt;
+      ctx.globalAlpha = 1 - p.age / p.life;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawHomePreview(t) {
+    // barra decorativa animata dietro la home non serve: overlay copre. Disegna solo sfondo.
+  }
+
+  // ---------- loop ----------
+  var lastTs = 0;
+  var INTRO_SEC = 0.55, FREEZE_SEC = 1.05;
+  function frame(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (!(dt > 0)) dt = 0;
+    if (dt > 0.05) dt = 0.05; // clamp anti-salto (tab in background)
+
+    if (G.screen === 'play') {
+      var r = G.rounds[G.idx];
+      G.phaseT += dt;
+      if (G.phase === 'intro') {
+        G.pos = C.indicatorPosition(r, 0);
+        if (G.phaseT >= INTRO_SEC) { G.phase = 'run'; G.phaseT = 0; G.roundT = 0; }
+      } else if (G.phase === 'run') {
+        G.roundT += dt;
+        G.pos = C.indicatorPosition(r, G.roundT);
+        if (G.roundT >= r.timeoutSec) stopRound(true);
+      } else if (G.phase === 'frozen') {
+        if (G.phaseT >= FREEZE_SEC) afterFreeze();
+      }
+    }
+    if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.2);
+    if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 3);
+
+    drawBackground();
+    if (G.screen === 'play') {
+      drawProgressDots();
+      drawTrack();
+      drawParticles(dt);
+      if (G.flash > 0) { ctx.fillStyle = 'rgba(227,194,122,' + (G.flash * 0.18).toFixed(3) + ')'; ctx.fillRect(0, 0, W, H); }
+    } else {
+      drawParticles(dt);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- countdown ----------
+  function tickCountdown() {
+    refreshDay();
+    var txt = C.formatCountdown(C.msUntilNextUtcMidnight(new Date()));
+    $('homeCountdown').textContent = txt;
+    $('resCountdown').textContent = txt;
+  }
+  setInterval(tickCountdown, 250);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastTs = 0; tickCountdown(); } });
+
+  // ---------- PWA ----------
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+  }
+
+  // ---------- debug/test hook (solo lettura stato) ----------
+  window.__dailyTap = {
+    state: function () { return { screen: G.screen, mode: G.mode, phase: G.phase, idx: G.idx, roundT: G.roundT, pos: G.pos, results: G.results.slice(), rounds: G.rounds, secondChanceUsed: G.secondChanceUsed, dateKey: G.dateKey, last: G.last }; },
+    share: function () { return currentShare; },
+    store: function () { return store; },
+    start: startGame
+  };
+
+  renderMute();
+  resize();
+  showHome();
+  tickCountdown();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

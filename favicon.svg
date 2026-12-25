@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Daily Tap">
+  <rect width="512" height="512" rx="112" fill="#0b0b0e"/>
+  <rect x="56" y="236" width="400" height="40" rx="20" fill="#1d1d24"/>
+  <rect x="156" y="236" width="200" height="40" fill="#4ea1ff" opacity="0.45"/>
+  <rect x="206" y="236" width="100" height="40" fill="#3ddc97" opacity="0.6"/>
+  <rect x="240" y="236" width="32" height="40" fill="#e3c27a"/>
+  <rect x="250" y="150" width="12" height="212" rx="6" fill="#ffffff"/>
+  <path d="M256 118 L232 150 L280 150 Z" fill="#ffffff"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#c5a567" stroke-width="10" opacity="0.35"/>
+  <circle cx="256" cy="400" r="14" fill="#e3c27a"/>
+</svg>

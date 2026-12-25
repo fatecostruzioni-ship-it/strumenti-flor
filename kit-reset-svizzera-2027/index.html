@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Kit Reset Svizzera 2027: taglia-abbonamenti, lettere di disdetta IT/DE/FR, checklist deduzioni fiscali 2026 e tracker 30 giorni. Tutto in locale.">
+  <title>Kit Reset Svizzera 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="print-none">
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <div>
+        <h1>Kit Reset Svizzera 2027</h1>
+        <p class="tagline">Fresh Start CH · 100% locale · i tuoi dati restano sul tuo dispositivo</p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-gold" id="btn-offer" aria-haspopup="dialog">CHF 39 una tantum</button>
+  </header>
+
+  <div class="demo-strip no-print" role="status">
+    Tutti e 4 i moduli sono utilizzabili subito. I tuoi dati restano solo sul tuo dispositivo.
+  </div>
+
+  <nav class="tabs no-print" aria-label="Moduli del kit">
+    <button type="button" class="tab is-active" data-tab="abbonamenti" aria-controls="panel-abbonamenti">1 · Abbonamenti</button>
+    <button type="button" class="tab" data-tab="lettere" aria-controls="panel-lettere">2 · Lettere di disdetta</button>
+    <button type="button" class="tab" data-tab="fisco" aria-controls="panel-fisco">3 · Deduzioni 2026</button>
+    <button type="button" class="tab" data-tab="tracker" aria-controls="panel-tracker">4 · Tracker 30 giorni</button>
+  </nav>
+
+  <main>
+    <!-- ============ MODULO 1 ============ -->
+    <section id="panel-abbonamenti" class="panel is-active" aria-labelledby="h-abb">
+      <div class="panel-head">
+        <h2 id="h-abb">Calcolatore taglia-abbonamenti inutili</h2>
+        <p>I preset sono <strong>importi di esempio modificabili</strong>, non prezzi ufficiali. Scegli per ogni voce <em>Mantieni</em>, <em>Riduci</em> o <em>Disdici</em>.</p>
+      </div>
+
+      <div class="kpis" id="abb-kpis" aria-live="polite">
+        <div class="kpi"><span class="kpi-label">Spesa attuale / mese</span><strong id="kpi-current-month">CHF 0.00</strong><span class="kpi-sub" id="kpi-current-year">CHF 0.00 / anno</span></div>
+        <div class="kpi kpi-save"><span class="kpi-label">Risparmio / mese</span><strong id="kpi-save-month">CHF 0.00</strong></div>
+        <div class="kpi kpi-save"><span class="kpi-label">Risparmio / anno</span><strong id="kpi-save-year">CHF 0.00</strong></div>
+        <div class="kpi kpi-save"><span class="kpi-label">Proiezione 3 anni</span><strong id="kpi-save-3y">CHF 0.00</strong></div>
+        <div class="kpi"><span class="kpi-label">Spesa dopo il reset / mese</span><strong id="kpi-after-month">CHF 0.00</strong><span class="kpi-sub" id="kpi-after-year">CHF 0.00 / anno</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Spesa attuale per categoria</h3>
+        <div id="abb-bars" class="bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>I tuoi abbonamenti</h3>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-presets">Ripristina preset</button>
+        </div>
+        <div id="abb-list" class="subs"></div>
+      </div>
+
+      <div class="card">
+        <h3>Aggiungi un abbonamento</h3>
+        <form id="form-add-sub" class="grid-form" autocomplete="off">
+          <label>Nome<input name="name" required maxlength="80" placeholder="Es. App di meditazione"></label>
+          <label>Categoria<select name="category" id="add-category"></select></label>
+          <label>Importo CHF<input name="amount" type="number" min="0" step="0.05" required inputmode="decimal" placeholder="0.00"></label>
+          <label>Frequenza<select name="frequency" id="add-frequency"></select></label>
+          <label>Stato<select name="status" id="add-status"></select></label>
+          <label id="add-reduced-wrap" hidden>Nuovo importo se riduci (CHF)<input name="reducedAmount" type="number" min="0" step="0.05" inputmode="decimal"></label>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Aggiungi</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ MODULO 2 ============ -->
+    <section id="panel-lettere" class="panel" aria-labelledby="h-let">
+      <div class="panel-head no-print">
+        <h2 id="h-let">Generatore lettere di disdetta · IT / DE / FR</h2>
+        <p>Modelli secondo la prassi svizzera. Non è consulenza legale: controlla termine di preavviso, scadenza e forma richiesti dal <strong>tuo</strong> contratto.</p>
+      </div>
+
+      <div class="two-col">
+        <form id="form-letter" class="card grid-form no-print" autocomplete="on">
+          <fieldset class="lang-switch">
+            <legend>Lingua della lettera</legend>
+            <label><input type="radio" name="lang" value="it" checked> Italiano (IT)</label>
+            <label><input type="radio" name="lang" value="de"> Deutsch (DE)</label>
+            <label><input type="radio" name="lang" value="fr"> Français (FR)</label>
+          </fieldset>
+          <label>Tipo di contratto<select name="type" id="letter-type"></select></label>
+          <label>Nome e cognome mittente<input name="senderName" maxlength="80" autocomplete="name"></label>
+          <label>Indirizzo (via e numero)<input name="senderAddress" maxlength="100" autocomplete="street-address"></label>
+          <label>NPA e città<input name="senderNpaCity" maxlength="60" placeholder="6900 Lugano"></label>
+          <label>Numero cliente / contratto / polizza<input name="contractNumber" maxlength="60"></label>
+          <label class="span-2">Destinatario / fornitore<textarea name="recipient" rows="2" maxlength="200" placeholder="Nome fornitore&#10;Via, NPA Città"></textarea></label>
+          <fieldset class="span-2 effect">
+            <legend>Data di effetto</legend>
+            <label><input type="radio" name="effectMode" value="scadenza" checked> Alla prima scadenza contrattuale utile</label>
+            <label><input type="radio" name="effectMode" value="data"> A una data precisa <input type="date" name="effectDate" id="effect-date"></label>
+          </fieldset>
+          <label>Luogo<input name="place" maxlength="60"></label>
+          <label>Data della lettera<input type="date" name="date"></label>
+          <label class="check span-2"><input type="checkbox" name="registered" checked> Invio raccomandato (Raccomandata / Einschreiben / Recommandé)</label>
+          <label class="check span-2"><input type="checkbox" name="confirmation" checked> Richiedi conferma scritta della disdetta</label>
+        </form>
+
+        <div class="card letter-card">
+          <div class="card-head no-print">
+            <h3>Anteprima</h3>
+            <span id="letter-status" class="pill" aria-live="polite"></span>
+          </div>
+          <div id="letter-print" class="letter-sheet"><pre id="letter-preview" class="letter-text"></pre></div>
+          <div class="actions no-print">
+            <button type="button" class="btn btn-primary" id="btn-copy-letter">Copia testo</button>
+            <button type="button" class="btn" id="btn-download-letter">Scarica .txt</button>
+            <button type="button" class="btn" id="btn-print-letter">Stampa / Salva PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODULO 3 ============ -->
+    <section id="panel-fisco" class="panel" aria-labelledby="h-fis">
+      <div class="panel-head no-print">
+        <h2 id="h-fis">Checklist deduzioni fiscali 2026 per Cantone</h2>
+        <p>Strumento di organizzazione, non consulenza fiscale. Gli importi indicati sono solo quelli verificati (federali 2026 o tabella ufficiale TI 2025, sempre con l'anno indicato). Per ogni tetto cantonale 2026 vale: <strong>verifica sulla guida fiscale 2026 del tuo Cantone</strong>.</p>
+      </div>
+
+      <div class="card no-print">
+        <div class="canton-row">
+          <label>Cantone<select id="canton-select"></select></label>
+          <p id="canton-authority" class="muted"></p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Completamento</span><strong id="check-percent">0%</strong></div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="check-progress"><div class="progress-bar" id="check-progress-bar"></div></div>
+          <p class="muted" id="check-summary"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="btn-export-check">Esporta CSV</button>
+          <button type="button" class="btn" id="btn-print-check">Stampa checklist</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-check">Azzera stati</button>
+        </div>
+      </div>
+
+      <div class="print-only print-title"><h2>Checklist deduzioni fiscali 2026</h2><p id="print-canton"></p></div>
+      <div id="check-list" class="checklist"></div>
+    </section>
+
+    <!-- ============ MODULO 4 ============ -->
+    <section id="panel-tracker" class="panel" aria-labelledby="h-trk">
+      <div class="panel-head no-print">
+        <h2 id="h-trk">Tracker 30 giorni · risparmio e abitudini</h2>
+        <p>Un giorno conta come completato quando tutte le abitudini attive sono spuntate. Registra ogni giorno i CHF messi da parte.</p>
+      </div>
+
+      <div class="kpis no-print" aria-live="polite">
+        <div class="kpi kpi-save"><span class="kpi-label">Streak attuale</span><strong id="trk-streak">0</strong><span class="kpi-sub">giorni consecutivi</span></div>
+        <div class="kpi"><span class="kpi-label">Giorni completati</span><strong id="trk-completed">0 / 30</strong></div>
+        <div class="kpi kpi-save"><span class="kpi-label">CHF risparmiati nel percorso</span><strong id="trk-saved">CHF 0.00</strong></div>
+        <div class="kpi"><span class="kpi-label">Spunte abitudini</span><strong id="trk-habits">0%</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head no-print">
+          <h3>Griglia 30 giorni</h3>
+          <div class="actions">
+            <button type="button" class="btn btn-sm" id="btn-export-tracker">Esporta JSON</button>
+            <label class="btn btn-sm file-btn">Importa JSON<input type="file" id="import-tracker" accept="application/json,.json" hidden></label>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-tracker">Reset tracker</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="tracker" id="tracker-table"></table>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h3>Abitudini</h3>
+        <ul id="habit-list" class="habit-list"></ul>
+        <form id="form-add-habit" class="inline-form" autocomplete="off">
+          <input name="label" maxlength="60" required placeholder="Nuova abitudine, es. Niente acquisti online dopo le 21">
+          <button type="submit" class="btn btn-primary">Aggiungi abitudine</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <p>Kit Reset Svizzera 2027 · nessun dato lascia il dispositivo · <button type="button" class="linklike" id="btn-offer-2">Offerta CHF 39</button></p>
+  </footer>
+
+  <!-- ============ OFFERTA + CHECKOUT PLACEHOLDER ============ -->
+  <dialog id="offer-dialog" class="modal" aria-labelledby="offer-title">
+    <div class="modal-body">
+      <button type="button" class="modal-close" data-close aria-label="Chiudi">×</button>
+      <p class="eyebrow">Offerta B2C</p>
+      <h2 id="offer-title">Kit Reset Svizzera 2027 — CHF 39 una tantum, accesso locale senza abbonamento</h2>
+      <ul class="offer-list">
+        <li>Calcolatore taglia-abbonamenti con risparmio mensile, annuo e su 3 anni</li>
+        <li>Lettere di disdetta pronte in italiano, tedesco e francese</li>
+        <li>Checklist deduzioni fiscali 2026 per Cantone</li>
+        <li>Tracker 30 giorni di risparmio e abitudini</li>
+      </ul>
+      <p class="price"><strong>CHF 39</strong> <span>una tantum</span></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-pay-stripe">Paga con Carta (Stripe)</button>
+        <button type="button" class="btn btn-dark" id="btn-pay-twint">Paga con TWINT</button>
+      </div>
+      <p class="muted small">Pagamento unico di CHF 39, nessun abbonamento.</p>
+    </div>
+  </dialog>
+
+  <dialog id="checkout-dialog" class="modal" aria-labelledby="checkout-title">
+    <div class="modal-body">
+      <button type="button" class="modal-close" data-close aria-label="Chiudi">×</button>
+      <p class="demo-banner" id="checkout-demo-label">Pagamento sicuro</p>
+      <h2 id="checkout-title">Pagamento</h2>
+      <p id="checkout-method"></p>
+      <p>Prodotto: <strong>Kit Reset Svizzera 2027</strong> · Importo: <strong>CHF 39.00</strong> una tantum.</p>
+      <p class="muted small" id="checkout-note">Il pagamento avviene sulla pagina sicura del fornitore di pagamento. Qui non viene richiesto né salvato alcun dato di carta o TWINT.</p>
+      <div class="actions">
+        <button type="button" class="btn" data-close>Chiudi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="pagamento-config.js"></script>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
