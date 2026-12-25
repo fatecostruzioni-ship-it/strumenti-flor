@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fatecostruzioni-ship-it.github.io/strumenti-flor/sitemap.xml

@@ -3,25 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Flor — Strumenti</title>
+<title>Strumenti Flor — Soluzioni pratiche per imprese, officine e privati in Svizzera</title>
+<meta name="description" content="Strumenti Flor: soluzioni pratiche per imprese, officine e privati in Ticino e in Svizzera. Gestionale per carrozzerie, Kit Reset Svizzera 2027 e Daily Tap. Meno tempo perso, più ordine, risultati concreti.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Florian Shala, Bedano (TI)">
+<link rel="canonical" href="https://fatecostruzioni-ship-it.github.io/strumenti-flor/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_CH">
+<meta property="og:site_name" content="Strumenti Flor">
+<meta property="og:title" content="Strumenti Flor — Soluzioni pratiche per imprese, officine e privati in Svizzera">
+<meta property="og:description" content="Meno tempo perso, più ordine in officina e in azienda. Apri le demo live del gestionale carrozzeria, del Kit Reset Svizzera 2027 e di Daily Tap.">
+<meta property="og:url" content="https://fatecostruzioni-ship-it.github.io/strumenti-flor/">
+<meta property="og:image" content="https://fatecostruzioni-ship-it.github.io/strumenti-flor/og-strumenti-flor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strumenti Flor — soluzioni pratiche per imprese, officine e privati in Svizzera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strumenti Flor — Soluzioni pratiche per imprese, officine e privati in Svizzera">
+<meta name="twitter:description" content="Meno tempo perso, più ordine in officina e in azienda. Demo live disponibili subito.">
+<meta name="twitter:image" content="https://fatecostruzioni-ship-it.github.io/strumenti-flor/og-strumenti-flor.png">
+<meta name="theme-color" content="#141414">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Strumenti Flor",
+  "alternateName": "Strumenti Flor — Soluzioni Pratiche per Imprese, Officine & Privati in Svizzera",
+  "url": "https://fatecostruzioni-ship-it.github.io/strumenti-flor/",
+  "inLanguage": "it-CH",
+  "publisher": {
+    "@type": "Person",
+    "name": "Florian Shala",
+    "email": "florian.shala@hotmail.it",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bedano",
+      "addressRegion": "TI",
+      "addressCountry": "CH"
+    }
+  }
+}
+</script>
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #F7F4EE; color: #141414; }
-  main { max-width: 720px; margin: 56px auto; padding: 0 20px; }
-  h1 { font-weight: 600; letter-spacing: .02em; }
-  a.card { display: block; padding: 18px 20px; margin: 14px 0; border: 1px solid #C5A567; border-radius: 12px; color: #141414; text-decoration: none; background: #fff; }
-  a.card strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
-  a.card span { color: #555; font-size: .95rem; }
-  footer { margin-top: 36px; color: #777; font-size: .85rem; }
+  :root {
+    --ivory: #F7F4EE;
+    --obsidian: #141414;
+    --gold: #C5A567;
+    --gold-deep: #8C7033;
+    --ink: #1C1C1C;
+    --muted: #5C574E;
+    --line: #E4DCCB;
+    --card: #FFFcf7;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    background: var(--obsidian);
+    color: var(--ivory);
+    border-bottom: 1px solid rgba(197, 165, 103, .45);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ivory);
+  }
+  .mark {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    letter-spacing: .04em;
+  }
+  .brand strong {
+    display: block;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .82rem;
+  }
+  .brand span { display: block; color: #C9C2B4; font-size: .75rem; }
+  .nav nav { display: flex; gap: 18px; align-items: center; }
+  .nav nav a {
+    color: #E8E2D6;
+    text-decoration: none;
+    font-size: .92rem;
+  }
+  .nav nav a:hover { color: var(--gold); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: .01em;
+    border: 1px solid transparent;
+  }
+  .btn-gold { background: var(--gold); color: var(--obsidian); }
+  .btn-gold:hover { background: #d4b67a; }
+  .btn-line { border-color: var(--gold); color: var(--ivory); }
+  .btn-dark { background: var(--obsidian); color: var(--ivory); }
+  .btn-outline { border-color: var(--obsidian); color: var(--obsidian); background: transparent; }
+  .hero {
+    background:
+      radial-gradient(900px 420px at 90% -10%, rgba(197,165,103,.18), transparent 60%),
+      var(--obsidian);
+    color: var(--ivory);
+    padding: 72px 0 78px;
+  }
+  .eyebrow {
+    color: var(--gold);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: .76rem;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.08; margin: 0 0 18px; max-width: 16ch; }
+  .lead { font-size: 1.12rem; color: #DDD6C8; max-width: 62ch; margin: 0 0 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin: 22px 0 0; color: #B7B0A3; font-size: .92rem; }
+  section { padding: 72px 0; }
+  .section-head { max-width: 680px; margin-bottom: 32px; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 10px; line-height: 1.15; }
+  .section-head p { margin: 0; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  article.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 26px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  article.card.featured { border-color: var(--gold); box-shadow: inset 0 3px 0 var(--gold); }
+  .tag {
+    align-self: flex-start;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    border: 1px solid #E2D3AE;
+    padding: 4px 8px;
+    margin-bottom: 14px;
+  }
+  article.card h3 { margin: 0 0 10px; font-size: 1.45rem; }
+  .problem { margin: 0 0 10px; color: var(--ink); }
+  .benefit { margin: 0 0 14px; color: var(--muted); }
+  ul.points { margin: 0 0 20px; padding: 0 0 0 18px; color: #3E3A34; }
+  ul.points li { margin: 4px 0; }
+  .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .method { background: #EFEAE1; }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .method-item { border-top: 1px solid var(--gold); padding-top: 16px; }
+  .method-item h3 { margin: 0 0 8px; font-size: 1.15rem; }
+  .method-item p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .contact {
+    background: var(--obsidian);
+    color: var(--ivory);
+  }
+  .contact h2 { color: var(--ivory); }
+  .contact p { color: #D5CFC3; max-width: 62ch; }
+  .mails { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 12px; }
+  .mails a.btn-line { color: var(--ivory); }
+  .urgent { color: #B7B0A3; font-size: .92rem; }
+  .urgent a { color: var(--gold); }
+  footer {
+    background: #0E0E0E;
+    color: #A9A294;
+    padding: 22px 0;
+    font-size: .88rem;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .grid, .method-grid { grid-template-columns: 1fr; }
+    .nav nav a:not(.btn) { display: none; }
+    .hero { padding: 52px 0 58px; }
+    section { padding: 52px 0; }
+    h1 { max-width: none; }
+  }
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">F</span>
+      <span>
+        <strong>Strumenti Flor</strong>
+        <span>Ticino &amp; Svizzera</span>
+      </span>
+    </a>
+    <nav aria-label="Sezioni">
+      <a href="#prodotti">Prodotti</a>
+      <a href="#metodo">Metodo</a>
+      <a class="btn btn-gold" href="#contatto">Scrivici</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>Flor</h1>
-  <a class="card" href="kit-reset-svizzera-2027/"><strong>Kit Reset Svizzera 2027</strong><span>Taglia-abbonamenti, lettere di disdetta IT/DE/FR, checklist deduzioni 2026 e tracker 30 giorni.</span></a>
-  <a class="card" href="daily-tap-pwa/"><strong>Daily Tap — Sfida del Millimetro</strong><span>10 round al giorno, una sfida uguale per tutti.</span></a>
-  <footer>A disposizione per ogni esigenza.</footer>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Strumenti Flor — Soluzioni Pratiche per Imprese, Officine &amp; Privati in Svizzera</p>
+      <h1>Meno tempo perso. Più ordine. Risultati che si vedono in officina e in azienda.</h1>
+      <p class="lead">Quando le commesse stanno su fogli, WhatsApp e memoria, si perdono consegne, ricambi e ore. Strumenti Flor mette ordine nel lavoro quotidiano di imprese, officine e privati in Ticino e in Svizzera: apri la demo, vedi subito cosa cambia, e decidi con calma.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#prodotti">Vedi i prodotti e le demo</a>
+        <a class="btn btn-line" href="#contatto">Chiedi una demo privata</a>
+      </div>
+      <p class="hero-note">Demo aperte nel browser. Nessun impegno per guardarle.</p>
+    </div>
+  </section>
+
+  <section id="prodotti">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Catalogo e demo live</p>
+        <h2>Ogni strumento parte da un problema concreto.</h2>
+        <p>Qui trovi solo ciò che puoi aprire adesso, più le soluzioni preparate su richiesta con una demo privata.</p>
+      </div>
+      <div class="grid">
+        <article class="card featured">
+          <span class="tag">Demo live · Officine</span>
+          <h3>Gestionale Carrozzeria Flor</h3>
+          <p class="problem">Il capo officina perde il filo tra accettazione, ponti, foto dei sinistri, ricambi in ritardo e consegne promesse.</p>
+          <p class="benefit">Una vista sola per sapere quali auto sono in lavorazione, cosa manca e cosa esce oggi. Meno telefonate interne, meno sorprese al ritiro.</p>
+          <ul class="points">
+            <li>Accettazione della commessa e dati del sinistro</li>
+            <li>Avanzamento sui ponti e in cabina</li>
+            <li>Foto dei danni, anche quelli trovati allo smontaggio</li>
+            <li>Ricambi, ordini e consegne previste</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-dark" href="./carrozzeria-flor/">Apri la demo officina</a>
+            <a class="btn btn-outline" href="mailto:florian.shala@hotmail.it?subject=Demo%20Gestionale%20Carrozzeria%20Flor">Chiedi una demo guidata</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Demo live · Privati</span>
+          <h3>Kit Reset Svizzera 2027</h3>
+          <p class="problem">Abbonamenti dimenticati, disdette scritte male e deduzioni lasciate indietro pesano sul bilancio di casa.</p>
+          <p class="benefit">In un solo posto vedi quanto spendi, prepari la lettera di disdetta in italiano, tedesco o francese e tieni il conto dei 30 giorni.</p>
+          <ul class="points">
+            <li>Taglia-abbonamenti con risparmio mensile e annuale</li>
+            <li>Lettere di disdetta IT / DE / FR</li>
+            <li>Checklist deduzioni 2026 e tracker 30 giorni</li>
+            <li>I dati restano sul tuo dispositivo</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-dark" href="./kit-reset-svizzera-2027/">Apri il Kit Reset</a>
+            <a class="btn btn-outline" href="https://buy.stripe.com/8x29AV8dAb2866L0j9bII00" rel="noopener">Pagamento unico CHF 39</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Demo live · Ogni giorno</span>
+          <h3>Daily Tap — Sfida del Millimetro</h3>
+          <p class="problem">Serve una pausa breve, uguale per tutti, senza iscrizione e senza perdere tempo a capire le regole.</p>
+          <p class="benefit">Dieci round al giorno, una sfida sola. Misuri la precisione al millimetro e puoi sfidare un amico.</p>
+          <ul class="points">
+            <li>10 round al giorno</li>
+            <li>Una sfida uguale per tutti</li>
+            <li>Si apre subito nel browser</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-dark" href="./daily-tap-pwa/">Gioca la sfida di oggi</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Su richiesta · Demo privata</span>
+          <h3>Soluzioni B2B su misura</h3>
+          <p class="problem">Edilizia, artigiani, enti e protezione civile hanno lavori diversi: un unico strumento generico non basta.</p>
+          <p class="benefit">Prepariamo una demo privata sul tuo caso: ordine dei lavori, presenza chiara verso i clienti, controlli e scadenze sotto mano.</p>
+          <ul class="points">
+            <li>Edilizia e imprese: meno informazioni sparse tra cantiere e ufficio</li>
+            <li>Artigiani: Vetrina Artigiano, per farsi capire subito da chi cerca un lavoro</li>
+            <li>Enti e Protezione Civile: ScudoCheck CH, registro dei controlli dei rifugi, scadenze e verbale</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-dark" href="mailto:florian.shala@hotmail.it?subject=Richiesta%20demo%20privata%20B2B">Richiedi la demo via email</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="metodo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Perché funziona</p>
+        <h2>Un metodo pratico, nato dal lavoro vero.</h2>
+        <p>Non partiamo da una presentazione. Partiamo da ciò che rallenta il cantiere, l’officina e la giornata.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-item">
+          <h3>Dal cantiere e dall’officina</h3>
+          <p>Le schermate seguono il lavoro reale: accettare, seguire, consegnare. Chi lavora riconosce subito dove si trova.</p>
+        </div>
+        <div class="method-item">
+          <h3>Si apre in fretta</h3>
+          <p>Le demo live si aprono nel browser, anche dal telefono. Guardi, provi, e solo dopo decidi se ti serve.</p>
+        </div>
+        <div class="method-item">
+          <h3>Dati sotto controllo</h3>
+          <p>Dove lo strumento lavora in locale, i dati restano sul dispositivo. Trattiamo le informazioni con attenzione, nel rispetto della nLPD svizzera.</p>
+        </div>
+        <div class="method-item">
+          <h3>Zero burocrazia</h3>
+          <p>Niente percorsi lunghi per vedere una demo. Se ti serve una soluzione su misura, basta una email con il problema da risolvere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contatto">
+    <div class="wrap">
+      <p class="eyebrow">Contatto diretto</p>
+      <h2>Scrivici il problema. Ti rispondiamo con una proposta concreta.</h2>
+      <p>Per una demo, una domanda o una soluzione su misura, scrivi via email. Indica chi sei e cosa vuoi sistemare: officina, cantiere, attività artigiana o uso privato.</p>
+      <div class="mails">
+        <a class="btn btn-gold" href="mailto:florian.shala@hotmail.it?subject=Richiesta%20Strumenti%20Flor">florian.shala@hotmail.it</a>
+        <a class="btn btn-line" href="mailto:fate.costruzioni@gmail.com?subject=Richiesta%20Strumenti%20Flor">fate.costruzioni@gmail.com</a>
+      </div>
+      <p class="urgent">Telefono solo per urgenze: <a href="tel:+41798981888">+41 79 898 18 88</a>. Per tutto il resto preferiamo l’email.</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>Strumenti Flor · Florian Shala · Bedano (TI)</span>
+    <span>A disposizione per ogni esigenza.</span>
+  </div>
+</footer>
 </body>
 </html>
