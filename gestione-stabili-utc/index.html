@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="it-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione Stabili & Cantieri UTC — Demo Interattiva | Strumenti Flor</title>
+<meta name="description" content="Ambiente dimostrativo locale per Uffici Tecnici comunali in Ticino: liste difetti e garanzie SIA 118 (2 e 5 anni), sopralluoghi stabili comunali, ordini di intervento e scadenziario.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Florian Shala — FATÉ Costruzioni, Via alla Gerra 1a, 6930 Bedano (TI)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --obsidian: #141414;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-500: #64748B;
+    --slate-300: #CBD5E1;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --gold: #C5A567;
+    --gold-dark: #9A7B3E;
+    --gold-soft: #FBF7EE;
+    --red: #B91C1C;
+    --red-soft: #FEF2F2;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --green: #15803D;
+    --green-soft: #F0FDF4;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--slate-900);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .demo-banner {
+    background: var(--gold-soft);
+    border-bottom: 1px solid #E8D9B5;
+    color: #5C471D;
+    font-size: 13px;
+    padding: 9px 16px;
+    text-align: center;
+  }
+  .demo-banner strong { color: var(--obsidian); }
+  header.topbar {
+    background: var(--obsidian);
+    color: #F7F4EE;
+    border-bottom: 2px solid var(--gold);
+    padding: 18px 20px;
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #FFFFFF;
+  }
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 12.5px;
+    color: #D4CFC4;
+  }
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--slate-300);
+    background: var(--surface);
+    color: var(--slate-900);
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--slate-100); border-color: var(--slate-500); }
+  .btn-primary {
+    background: var(--obsidian);
+    color: #F7F4EE;
+    border-color: var(--obsidian);
+  }
+  .btn-primary:hover { background: #262626; border-color: #262626; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--obsidian);
+    border-color: var(--gold);
+  }
+  .btn-gold:hover { background: #B89655; border-color: #B89655; }
+  .btn-ghost-dark {
+    background: transparent;
+    color: #F7F4EE;
+    border-color: rgba(197, 165, 103, 0.55);
+  }
+  .btn-ghost-dark:hover { background: rgba(197, 165, 103, 0.15); border-color: var(--gold); }
+  .btn-sm { font-size: 12.5px; padding: 5px 10px; border-radius: 6px; }
+  .btn-danger { color: var(--red); border-color: #FECACA; background: var(--red-soft); }
+  .btn-danger:hover { background: #FEE2E2; }
+
+  main.container {
+    max-width: 1140px;
+    margin: 22px auto 40px auto;
+    padding: 0 16px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--slate-500);
+  }
+  .kpi-val {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--slate-900);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--slate-500);
+    margin-top: 2px;
+  }
+  .kpi-card.accent-red { border-left: 4px solid var(--red); }
+  .kpi-card.accent-amber { border-left: 4px solid var(--amber); }
+  .kpi-card.accent-gold { border-left: 4px solid var(--gold); }
+  .kpi-card.accent-green { border-left: 4px solid var(--green); }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--slate-200);
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--slate-500);
+    border-radius: 8px 8px 0 0;
+  }
+  .tab-btn:hover { color: var(--slate-900); background: var(--slate-100); }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--obsidian);
+    border-color: var(--slate-200);
+    box-shadow: 0 2px 0 var(--surface);
+    position: relative;
+    top: 1px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+  .card-head p {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: var(--slate-500);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filters input, .filters select, .form-grid input, .form-grid select, .form-grid textarea {
+    font-family: inherit;
+    font-size: 13.5px;
+    padding: 8px 10px;
+    border: 1px solid var(--slate-300);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--slate-900);
+  }
+  .filters input { min-width: 210px; flex: 1; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .form-field { display: flex; flex-direction: column; gap: 4px; }
+  .form-field.span-2 { grid-column: span 2; }
+  .form-field.span-3 { grid-column: span 3; }
+  .form-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-700);
+  }
+  .form-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .item-list { display: flex; flex-direction: column; gap: 10px; }
+  .item-row {
+    border: 1px solid var(--slate-200);
+    border-radius: 9px;
+    padding: 14px;
+    background: #FCFDFE;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-open { background: var(--red-soft); color: var(--red); border: 1px solid #FECACA; }
+  .b-progress { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+  .b-closed { background: var(--green-soft); color: var(--green); border: 1px solid #BBF7D0; }
+  .b-sia { background: var(--blue-soft); color: var(--blue); border: 1px solid #BFDBFE; }
+  .b-slate { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); }
+  .b-gold { background: var(--gold-soft); color: #6E5420; border: 1px solid #E5D1A2; }
+
+  .item-title { font-size: 15px; font-weight: 700; margin: 0 0 4px 0; color: var(--slate-900); }
+  .item-desc { font-size: 13.5px; color: var(--slate-700); margin: 0 0 8px 0; }
+  .item-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--slate-500);
+  }
+  .item-details strong { color: var(--slate-700); }
+  .item-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .thumb {
+    width: 84px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--slate-300);
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.data-table th, table.data-table td {
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--slate-200);
+    vertical-align: top;
+  }
+  table.data-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--slate-500);
+    background: var(--slate-100);
+  }
+
+  .order-box {
+    background: #FFFFFF;
+    border: 1.5px solid var(--obsidian);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 14px;
+    display: none;
+  }
+  .order-box.visible { display: block; }
+  .order-pre {
+    background: var(--slate-100);
+    border: 1px solid var(--slate-200);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--obsidian);
+    color: #F7F4EE;
+    border: 1px solid var(--gold);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+
+  footer.site-footer {
+    background: var(--obsidian);
+    color: #D4CFC4;
+    border-top: 2px solid var(--gold);
+    padding: 22px 16px;
+    font-size: 13px;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+  .footer-inner a { color: var(--gold); text-decoration: none; }
+  .footer-inner a:hover { text-decoration: underline; }
+  .print-only { display: none; }
+
+  @media (max-width: 860px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.span-2, .form-field.span-3 { grid-column: span 1; }
+    .item-row { grid-template-columns: 1fr; }
+    .item-side { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  }
+
+  @media print {
+    body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+    .no-print, .tabs, .filters, form, .topbar-actions, .item-side button, .demo-banner { display: none !important; }
+    .print-only { display: block !important; }
+    .tab-panel { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #CCCCCC; page-break-inside: avoid; }
+    header.topbar { background: #FFFFFF !important; color: #000000 !important; border-bottom: 2px solid #141414; padding: 8px 0; }
+    .brand h1 { color: #000000 !important; }
+    .brand p { color: #333333 !important; }
+    .brand-mark { border-color: #141414; color: #141414; }
+    footer.site-footer { background: #FFFFFF !important; color: #333333 !important; border-top: 1px solid #999999; }
+    footer.site-footer a { color: #000000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <strong>Ambiente dimostrativo</strong> — dati di esempio locali nel browser, nessun invio a server esterni. Tutte le modifiche restano sul vostro dispositivo.
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <h1>Gestione Stabili & Cantieri UTC</h1>
+        <p>Demo operativa per Uffici Tecnici comunali · Liste difetti SIA 118, sopralluoghi, ordini di intervento e scadenziario</p>
+      </div>
+    </div>
+    <div class="topbar-actions no-print">
+      <button type="button" class="btn btn-gold" id="btnPrintTop">Stampa / Salva PDF</button>
+      <button type="button" class="btn btn-ghost-dark" id="btnCsvTop">Esporta CSV</button>
+      <button type="button" class="btn btn-ghost-dark" id="btnResetDemo">Ripristina esempio</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="print-only" style="margin-bottom:14px; font-size:12px; color:#333;">
+    <strong>Report Operativo UTC — Ambiente Dimostrativo</strong> · Generato localmente dal browser il <span id="printDate"></span>
+  </div>
+
+  <section class="kpi-grid" aria-label="Indicatori sintetici">
+    <div class="kpi-card accent-red">
+      <div class="kpi-label">Difetti aperti / in corso</div>
+      <div class="kpi-val" id="kpiOpen">0</div>
+      <div class="kpi-sub">Da seguire con imprese e custodi</div>
+    </div>
+    <div class="kpi-card accent-amber">
+      <div class="kpi-label">Garanzie SIA 118 (&le; 90 gg)</div>
+      <div class="kpi-val" id="kpiWarrantySoon">0</div>
+      <div class="kpi-sub">Scadenze biennali o quinquennali</div>
+    </div>
+    <div class="kpi-card accent-gold">
+      <div class="kpi-label">Ordini di intervento attivi</div>
+      <div class="kpi-val" id="kpiOrders">0</div>
+      <div class="kpi-sub">Sopralluoghi stabili comunali</div>
+    </div>
+    <div class="kpi-card accent-green">
+      <div class="kpi-label">Difetti chiusi / collaudati</div>
+      <div class="kpi-val" id="kpiClosed">0</div>
+      <div class="kpi-sub">Storico tracciabile per Municipio</div>
+    </div>
+  </section>
+
+  <nav class="tabs no-print" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="tab-difetti" role="tab" aria-selected="true">1. Liste Difetti & Garanzie SIA 118</button>
+    <button type="button" class="tab-btn" data-tab="tab-sopralluoghi" role="tab" aria-selected="false">2. Sopralluoghi & Ordini di Intervento</button>
+    <button type="button" class="tab-btn" data-tab="tab-scadenziario" role="tab" aria-selected="false">3. Scadenziario & Esportazione</button>
+  </nav>
+
+  <!-- TAB 1 -->
+  <section id="tab-difetti" class="tab-panel active">
+    <div class="card no-print">
+      <div class="card-head">
+        <div>
+          <h2>Registra nuovo difetto o scadenza garanzia</h2>
+          <p>Compilazione rapida da tablet o ufficio con tracciamento automatico della scadenza SIA 118 (2 o 5 anni) e foto locale.</p>
+        </div>
+      </div>
+      <form id="formDefect">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="dBuilding">Stabile / Opera e Mappale *</label>
+            <input id="dBuilding" required placeholder="Es. Scuola Elementare Centro (Mapp. 412)">
+          </div>
+          <div class="form-field">
+            <label for="dCategory">Categoria</label>
+            <select id="dCategory">
+              <option value="Edilizia & Coperture">Edilizia & Coperture</option>
+              <option value="Impianti & Energia">Impianti & Energia</option>
+              <option value="Sicurezza & Antincendio">Sicurezza & Antincendio</option>
+              <option value="Rifugio comunale (lato proprietario)">Rifugio comunale (lato proprietario)</option>
+              <option value="Genio civile & Strade">Genio civile & Strade</option>
+              <option value="Polizia edilizia (LE/RLE)">Polizia edilizia (LE/RLE)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dPriority">Priorità</label>
+            <select id="dPriority">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Bassa">Bassa</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dContractor">Impresa / Artigiano incaricato *</label>
+            <input id="dContractor" required placeholder="Es. Impresa Lattonieri Ticino SA">
+          </div>
+          <div class="form-field">
+            <label for="dDeadline">Termine intervento *</label>
+            <input id="dDeadline" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="dWarrantyType">Regime garanzia / controllo</label>
+            <select id="dWarrantyType">
+              <option value="SIA 118 — 2 anni (difetti palesi)">SIA 118 — 2 anni (art. 172)</option>
+              <option value="SIA 118 — 5 anni (difetti occulti)">SIA 118 — 5 anni (art. 179)</option>
+              <option value="Rapporto ORPC — manutenzione proprietario">Rapporto ORPC — ripristino proprietario</option>
+              <option value="Manutenzione ordinaria">Manutenzione ordinaria</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dWarrantyEnd">Scadenza garanzia (opzionale)</label>
+            <input id="dWarrantyEnd" type="date">
+          </div>
+          <div class="form-field">
+            <label for="dPhoto">Foto sopralluogo (locale nel browser)</label>
+            <input id="dPhoto" type="file" accept="image/*">
+          </div>
+          <div class="form-field span-3">
+            <label for="dDescription">Descrizione tecnica del difetto e azione richiesta *</label>
+            <textarea id="dDescription" rows="2" required placeholder="Es. Infiltrazione vicino al lucernario nord palestra; richiesto ripristino impermeabilizzazione in garanzia SIA 118."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span style="font-size:12px; color:var(--slate-500);">Le foto restano solo nella memoria del browser (FileReader), mai caricate online.</span>
+          <button type="submit" class="btn btn-primary">+ Aggiungi difetto</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Registro Liste Difetti & Garanzie SIA 118</h2>
+          <p>Clicca sullo stato per avanzare il fascicolo (Aperto &rarr; In corso &rarr; Chiuso).</p>
+        </div>
+      </div>
+      <div class="filters no-print">
+        <input id="fSearch" placeholder="Cerca per stabile, mappale, impresa o descrizione...">
+        <select id="fStatus">
+          <option value="ALL">Tutti gli stati</option>
+          <option value="Aperto">Aperto</option>
+          <option value="In corso">In corso</option>
+          <option value="Chiuso">Chiuso</option>
+        </select>
+        <select id="fCategory">
+          <option value="ALL">Tutte le categorie</option>
+          <option value="Edilizia & Coperture">Edilizia & Coperture</option>
+          <option value="Impianti & Energia">Impianti & Energia</option>
+          <option value="Sicurezza & Antincendio">Sicurezza & Antincendio</option>
+          <option value="Rifugio comunale (lato proprietario)">Rifugio comunale (lato proprietario)</option>
+          <option value="Genio civile & Strade">Genio civile & Strade</option>
+          <option value="Polizia edilizia (LE/RLE)">Polizia edilizia (LE/RLE)</option>
+        </select>
+      </div>
+      <div id="defectsList" class="item-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-sopralluoghi" class="tab-panel">
+    <div class="card no-print">
+      <div class="card-head">
+        <div>
+          <h2>Nuovo sopralluogo e ordine di intervento</h2>
+          <p>Registra il giro sugli stabili comunali e genera subito l'ordine pronto per custode o artigiano.</p>
+        </div>
+      </div>
+      <form id="formInspection">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="iBuilding">Stabile / Infrastruttura *</label>
+            <input id="iBuilding" required placeholder="Es. Scuola dell'Infanzia Centro">
+          </div>
+          <div class="form-field">
+            <label for="iInspector">Tecnico UTC *</label>
+            <input id="iInspector" required placeholder="Es. Geom. M. Bernasconi">
+          </div>
+          <div class="form-field">
+            <label for="iDate">Data sopralluogo *</label>
+            <input id="iDate" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="iAssignee">Destinatario ordine (custode / artigiano) *</label>
+            <input id="iAssignee" required placeholder="Es. Custode stabili / Idraulica Rossi Sagl">
+          </div>
+          <div class="form-field">
+            <label for="iPriority">Urgenza</label>
+            <select id="iPriority">
+              <option value="Urgente (48 h)">Urgente (48 h)</option>
+              <option value="Ordinaria (10 gg)" selected>Ordinaria (10 gg)</option>
+              <option value="Pianificata (30 gg)">Pianificata (30 gg)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="iStatus">Stato ordine</label>
+            <select id="iStatus">
+              <option value="Da inviare">Da inviare</option>
+              <option value="Assegnato">Assegnato</option>
+              <option value="Eseguito">Eseguito</option>
+            </select>
+          </div>
+          <div class="form-field span-3">
+            <label for="iNotes">Esito sopralluogo e istruzioni operative *</label>
+            <textarea id="iNotes" rows="2" required placeholder="Es. Verifica porte tagliafuoco piano terreno e sostituzione chiudiporta idraulico aula 3."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span style="font-size:12px; color:var(--slate-500);">Ogni sopralluogo può generare un ordine di intervento pronto da copiare via email o stampare.</span>
+          <button type="submit" class="btn btn-primary">+ Registra sopralluogo</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Sopralluoghi & Ordini di Intervento</h2>
+          <p>Filtra per stabile o stato e genera la scheda ordine in un clic.</p>
+        </div>
+      </div>
+      <div class="filters no-print">
+        <input id="iSearch" placeholder="Filtra per stabile, tecnico o destinatario...">
+        <select id="iFilterStatus">
+          <option value="ALL">Tutti gli stati</option>
+          <option value="Da inviare">Da inviare</option>
+          <option value="Assegnato">Assegnato</option>
+          <option value="Eseguito">Eseguito</option>
+        </select>
+      </div>
+      <div id="inspectionsList" class="item-list"></div>
+
+      <div id="orderPreviewBox" class="order-box">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div>
+            <h2>Ordine di Intervento pronto</h2>
+            <p>Testo strutturato da copiare in email o stampare per il custode / l'artigiano.</p>
+          </div>
+          <div style="display:flex; gap:8px;" class="no-print">
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyOrder">Copia testo</button>
+            <button type="button" class="btn btn-sm" id="btnCloseOrder">Chiudi</button>
+          </div>
+        </div>
+        <pre id="orderPre" class="order-pre"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-scadenziario" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Scadenziario unificato & Esportazione</h2>
+          <p>Tutte le scadenze (interventi, garanzie SIA 118, ripristini su rifugi comunali) ordinate per data.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <button type="button" class="btn btn-primary" id="btnPrintTab3">Stampa / Salva Report PDF</button>
+          <button type="button" class="btn btn-gold" id="btnCsvTab3">Esporta CSV (Excel UTF-8)</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Scadenza</th>
+              <th>Giorni</th>
+              <th>Stabile / Opera</th>
+              <th>Tipo</th>
+              <th>Dettaglio / Impresa</th>
+              <th>Stato</th>
+            </tr>
+          </thead>
+          <tbody id="timelineBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Florian Shala · FATÉ Costruzioni</strong> · Via alla Gerra 1a, 6930 Bedano, Svizzera<br>
+      Tel. +41 79 898 18 88 · Email: <a href="mailto:florian.shala@hotmail.it">florian.shala@hotmail.it</a>
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="../">Vetrina Strumenti Flor</a>
+      <a href="../note-legali/">Note legali (Impressum)</a>
+      <a href="../privacy/">Protezione dei dati (nLPD)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var STORAGE_KEY = "flor_utc_demo_v1";
+
+  function addDaysIso(days) {
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function defaultState() {
+    return {
+      defects: [
+        {
+          id: "DIF-2026-01",
+          building: "Scuola Elementare Centro (Mappale 412)",
+          category: "Edilizia & Coperture",
+          priority: "Alta",
+          contractor: "Impresa Lattonieri Ticino SA",
+          deadline: addDaysIso(18),
+          warrantyType: "SIA 118 — 2 anni (difetti palesi)",
+          warrantyEnd: addDaysIso(42),
+          description: "Infiltrazione localizzata presso il lucernario lato nord della palestra; contestazione formale in garanzia biennale SIA 118 prima della scadenza.",
+          status: "Aperto",
+          photo: ""
+        },
+        {
+          id: "DIF-2026-02",
+          building: "Stabile Amministrativo / Casa Comunale (Mappale 108)",
+          category: "Impianti & Energia",
+          priority: "Media",
+          contractor: "Serramenti & Impianti Ceresio Sagl",
+          deadline: addDaysIso(32),
+          warrantyType: "SIA 118 — 5 anni (difetti occulti)",
+          warrantyEnd: addDaysIso(395),
+          description: "Regolazione valvole termostatiche ala est e ripristino tenuta guarnizioni serramenti piano secondo (risanamento energetico).",
+          status: "In corso",
+          photo: ""
+        },
+        {
+          id: "DIF-2026-03",
+          building: "Rifugio Pubblico Comunale #RP-04 (Scuole Nord)",
+          category: "Rifugio comunale (lato proprietario)",
+          priority: "Alta",
+          contractor: "Officina Tecnica Protezione & Clima SA",
+          deadline: addDaysIso(55),
+          warrantyType: "Rapporto ORPC — manutenzione proprietario",
+          warrantyEnd: addDaysIso(75),
+          description: "Ripristino difetti segnalati nel rapporto di controllo periodico ORPC (manutenzione a carico del Comune proprietario, art. 65 LPPC): guarnizione porta blindata ingresso e taratura valvola sovrappressione.",
+          status: "Aperto",
+          photo: ""
+        },
+        {
+          id: "DIF-2026-04",
+          building: "Cantiere Sottostrutture Via delle Scuole (Mappale 895)",
+          category: "Genio civile & Strade",
+          priority: "Media",
+          contractor: "Impresa Genio Civile Sopraceneri SA",
+          deadline: addDaysIso(24),
+          warrantyType: "SIA 118 — 2 anni (difetti palesi)",
+          warrantyEnd: addDaysIso(84),
+          description: "Cedimento locale della pavimentazione del marciapiede lato est rilevato al verbale di collaudo provvisorio; ripresa bordura e asfalto.",
+          status: "Aperto",
+          photo: ""
+        },
+        {
+          id: "DIF-2026-05",
+          building: "Centro Anziani Comunale (Mappale 231)",
+          category: "Sicurezza & Antincendio",
+          priority: "Bassa",
+          contractor: "Elettro Sicurezza Ticino SA",
+          deadline: addDaysIso(-5),
+          warrantyType: "Manutenzione ordinaria",
+          warrantyEnd: "",
+          description: "Sostituzione batterie lampade d'emergenza corridoio piano primo e controllo segnaletica vie di fuga; verifica conclusa.",
+          status: "Chiuso",
+          photo: ""
+        }
+      ],
+      inspections: [
+        {
+          id: "ORD-2026-14",
+          building: "Scuola Elementare Centro (Mappale 412)",
+          inspector: "Geom. M. Bernasconi",
+          date: addDaysIso(-2),
+          assignee: "Custode stabili / Impresa Lattonieri Ticino SA",
+          priority: "Urgente (48 h)",
+          status: "Assegnato",
+          notes: "Ispezione copertura palestra dopo piogge: posizionare protezione temporanea interna e convocare lattoniere per verifica giunto lucernario nord."
+        },
+        {
+          id: "ORD-2026-15",
+          building: "Stabile Amministrativo / Casa Comunale (Mappale 108)",
+          inspector: "Arch. L. Cattaneo",
+          date: addDaysIso(-1),
+          assignee: "Servizio manutenzioni comunali",
+          priority: "Ordinaria (10 gg)",
+          status: "Da inviare",
+          notes: "Verifica porte tagliafuoco vano scale e taratura chiudiporta idraulico piano primo secondo scheda antincendio stabili."
+        },
+        {
+          id: "ORD-2026-16",
+          building: "Rifugio Pubblico Comunale #RP-04 (Scuole Nord)",
+          inspector: "Tecnico UTC",
+          date: addDaysIso(0),
+          assignee: "Officina Tecnica Protezione & Clima SA",
+          priority: "Pianificata (30 gg)",
+          status: "Da inviare",
+          notes: "Sopralluogo preparatorio con ditta specializzata per preventivo sostituzione guarnizione porta blindata e chiusura punti rapporto ORPC."
+        }
+      ]
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.defects) || !Array.isArray(parsed.inspections)) {
+        return defaultState();
+      }
+      return parsed;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Memoria locale piena: rimuovi una foto grande per salvare.");
+    }
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
+  }
+
+  function daysUntil(isoDate) {
+    if (!isoDate) return null;
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    var target = new Date(isoDate + "T00:00:00");
+    if (isNaN(target.getTime())) return null;
+    return Math.round((target.getTime() - now.getTime()) / 86400000);
+  }
+
+  function formatDateCH(isoDate) {
+    if (!isoDate) return "—";
+    var parts = isoDate.split("-");
+    if (parts.length !== 3) return isoDate;
+    return parts[2] + "." + parts[1] + "." + parts[0];
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function() { t.classList.remove("show"); }, 2600);
+  }
+
+  function warrantyBadgeHtml(isoDate) {
+    var d = daysUntil(isoDate);
+    if (d === null) return "";
+    if (d < 0) return "<span class='badge b-open'>Garanzia scaduta (" + Math.abs(d) + " gg fa)</span>";
+    if (d <= 90) return "<span class='badge b-progress'>Garanzia in scadenza: " + d + " gg</span>";
+    return "<span class='badge b-sia'>Garanzia valida: " + d + " gg</span>";
+  }
+
+  function statusBadgeClass(st) {
+    if (st === "Chiuso" || st === "Eseguito") return "b-closed";
+    if (st === "In corso" || st === "Assegnato") return "b-progress";
+    return "b-open";
+  }
+
+  function renderKpis() {
+    var openCount = state.defects.filter(function(x) { return x.status !== "Chiuso"; }).length;
+    var closedCount = state.defects.filter(function(x) { return x.status === "Chiuso"; }).length;
+    var warrantySoon = state.defects.filter(function(x) {
+      if (x.status === "Chiuso" || !x.warrantyEnd) return false;
+      var d = daysUntil(x.warrantyEnd);
+      return d !== null && d <= 90;
+    }).length;
+    var activeOrders = state.inspections.filter(function(x) { return x.status !== "Eseguito"; }).length;
+
+    document.getElementById("kpiOpen").textContent = String(openCount);
+    document.getElementById("kpiWarrantySoon").textContent = String(warrantySoon);
+    document.getElementById("kpiOrders").textContent = String(activeOrders);
+    document.getElementById("kpiClosed").textContent = String(closedCount);
+  }
+
+  function renderDefects() {
+    var q = (document.getElementById("fSearch").value || "").toLowerCase().trim();
+    var st = document.getElementById("fStatus").value;
+    var cat = document.getElementById("fCategory").value;
+
+    var list = state.defects.filter(function(item) {
+      if (st !== "ALL" && item.status !== st) return false;
+      if (cat !== "ALL" && item.category !== cat) return false;
+      if (q) {
+        var hay = (item.id + " " + item.building + " " + item.contractor + " " + item.description + " " + item.category).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var container = document.getElementById("defectsList");
+    if (!list.length) {
+      container.innerHTML = "<div style='padding:18px; text-align:center; color:var(--slate-500);'>Nessun difetto trovato con i filtri selezionati.</div>";
+      return;
+    }
+
+    container.innerHTML = list.map(function(item) {
+      var imgHtml = item.photo ? "<img class='thumb' src='" + esc(item.photo) + "' alt='Foto sopralluogo'>" : "";
+      var nextLabel = item.status === "Aperto" ? "Segna In corso" : (item.status === "In corso" ? "Chiudi difetto" : "Riapri");
+      return (
+        "<article class='item-row'>" +
+          "<div>" +
+            "<div class='item-meta'>" +
+              "<span class='badge b-slate'>" + esc(item.id) + "</span>" +
+              "<span class='badge " + statusBadgeClass(item.status) + "'>" + esc(item.status) + "</span>" +
+              "<span class='badge b-gold'>" + esc(item.category) + "</span>" +
+              "<span class='badge b-slate'>Priorità " + esc(item.priority) + "</span>" +
+              (item.warrantyEnd ? warrantyBadgeHtml(item.warrantyEnd) : "") +
+            "</div>" +
+            "<h3 class='item-title'>" + esc(item.building) + "</h3>" +
+            "<p class='item-desc'>" + esc(item.description) + "</p>" +
+            "<div class='item-details'>" +
+              "<span><strong>Impresa:</strong> " + esc(item.contractor) + "</span>" +
+              "<span><strong>Termine intervento:</strong> " + formatDateCH(item.deadline) + "</span>" +
+              "<span><strong>Regime:</strong> " + esc(item.warrantyType) + "</span>" +
+              (item.warrantyEnd ? "<span><strong>Scadenza garanzia:</strong> " + formatDateCH(item.warrantyEnd) + "</span>" : "") +
+            "</div>" +
+          "</div>" +
+          "<div class='item-side'>" +
+            imgHtml +
+            "<button type='button' class='btn btn-sm' data-toggle-defect='" + esc(item.id) + "'>" + nextLabel + "</button>" +
+            "<button type='button' class='btn btn-sm btn-danger' data-del-defect='" + esc(item.id) + "'>Elimina</button>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function renderInspections() {
+    var q = (document.getElementById("iSearch").value || "").toLowerCase().trim();
+    var st = document.getElementById("iFilterStatus").value;
+
+    var list = state.inspections.filter(function(item) {
+      if (st !== "ALL" && item.status !== st) return false;
+      if (q) {
+        var hay = (item.id + " " + item.building + " " + item.inspector + " " + item.assignee + " " + item.notes).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var container = document.getElementById("inspectionsList");
+    if (!list.length) {
+      container.innerHTML = "<div style='padding:18px; text-align:center; color:var(--slate-500);'>Nessun sopralluogo trovato.</div>";
+      return;
+    }
+
+    container.innerHTML = list.map(function(item) {
+      var nextLabel = item.status === "Da inviare" ? "Segna Assegnato" : (item.status === "Assegnato" ? "Segna Eseguito" : "Riapri");
+      return (
+        "<article class='item-row'>" +
+          "<div>" +
+            "<div class='item-meta'>" +
+              "<span class='badge b-slate'>" + esc(item.id) + "</span>" +
+              "<span class='badge " + statusBadgeClass(item.status) + "'>" + esc(item.status) + "</span>" +
+              "<span class='badge b-gold'>" + esc(item.priority) + "</span>" +
+            "</div>" +
+            "<h3 class='item-title'>" + esc(item.building) + "</h3>" +
+            "<p class='item-desc'>" + esc(item.notes) + "</p>" +
+            "<div class='item-details'>" +
+              "<span><strong>Data:</strong> " + formatDateCH(item.date) + "</span>" +
+              "<span><strong>Tecnico:</strong> " + esc(item.inspector) + "</span>" +
+              "<span><strong>Destinatario:</strong> " + esc(item.assignee) + "</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class='item-side'>" +
+            "<button type='button' class='btn btn-primary btn-sm' data-gen-order='" + esc(item.id) + "'>Genera Ordine</button>" +
+            "<button type='button' class='btn btn-sm' data-toggle-insp='" + esc(item.id) + "'>" + nextLabel + "</button>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function renderTimeline() {
+    var rows = [];
+    state.defects.forEach(function(d) {
+      if (d.deadline) {
+        rows.push({
+          date: d.deadline,
+          building: d.building,
+          type: "Termine intervento (" + d.category + ")",
+          detail: d.id + " — " + d.contractor + ": " + d.description,
+          status: d.status
+        });
+      }
+      if (d.warrantyEnd) {
+        rows.push({
+          date: d.warrantyEnd,
+          building: d.building,
+          type: "Scadenza " + d.warrantyType,
+          detail: d.id + " — " + d.contractor,
+          status: d.status
+        });
+      }
+    });
+    rows.sort(function(a, b) { return a.date.localeCompare(b.date); });
+
+    var tbody = document.getElementById("timelineBody");
+    tbody.innerHTML = rows.map(function(r) {
+      var days = daysUntil(r.date);
+      var daysBadge = "";
+      if (r.status === "Chiuso") {
+        daysBadge = "<span class='badge b-closed'>Completato</span>";
+      } else if (days < 0) {
+        daysBadge = "<span class='badge b-open'>Scaduto (" + Math.abs(days) + " gg)</span>";
+      } else if (days <= 30) {
+        daysBadge = "<span class='badge b-open'>Tra " + days + " gg</span>";
+      } else if (days <= 90) {
+        daysBadge = "<span class='badge b-progress'>Tra " + days + " gg</span>";
+      } else {
+        daysBadge = "<span class='badge b-sia'>Tra " + days + " gg</span>";
+      }
+      return (
+        "<tr>" +
+          "<td><strong>" + formatDateCH(r.date) + "</strong></td>" +
+          "<td>" + daysBadge + "</td>" +
+          "<td>" + esc(r.building) + "</td>" +
+          "<td>" + esc(r.type) + "</td>" +
+          "<td>" + esc(r.detail) + "</td>" +
+          "<td><span class='badge " + statusBadgeClass(r.status) + "'>" + esc(r.status) + "</span></td>" +
+        "</tr>"
+      );
+    }).join("");
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderDefects();
+    renderInspections();
+    renderTimeline();
+  }
+
+  function exportCsv() {
+    var headers = ["ID", "Tipo", "Stabile_Mappale", "Categoria", "Priorita", "Impresa_Destinatario", "Termine", "Regime_Garanzia", "Scadenza_Garanzia", "Stato", "Descrizione"];
+    var lines = [headers.join(";")];
+    function csvCell(v) {
+      var s = String(v || "").replace(/\r?\n/g, " ").replace(/"/g, '""');
+      return '"' + s + '"';
+    }
+    state.defects.forEach(function(d) {
+      lines.push([
+        d.id, "Difetto", d.building, d.category, d.priority, d.contractor,
+        formatDateCH(d.deadline), d.warrantyType, formatDateCH(d.warrantyEnd), d.status, d.description
+      ].map(csvCell).join(";"));
+    });
+    state.inspections.forEach(function(i) {
+      lines.push([
+        i.id, "Sopralluogo", i.building, "Manutenzione stabili", i.priority, i.assignee,
+        formatDateCH(i.date), "Ordine intervento", "", i.status, i.notes
+      ].map(csvCell).join(";"));
+    });
+    var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "gestione-stabili-utc-export.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("File CSV esportato (compatibile Excel UTF-8).");
+  }
+
+  function printReport() {
+    document.getElementById("printDate").textContent = new Date().toLocaleDateString("it-CH");
+    window.print();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      document.getElementById(target).classList.add("active");
+    });
+  });
+
+  document.getElementById("formDefect").addEventListener("submit", function(ev) {
+    ev.preventDefault();
+    var fileInput = document.getElementById("dPhoto");
+    var file = fileInput.files && fileInput.files[0];
+
+    function finalize(photoData) {
+      var nextNum = state.defects.length + 1;
+      var newItem = {
+        id: "DIF-2026-" + (nextNum < 10 ? "0" + nextNum : String(nextNum)),
+        building: document.getElementById("dBuilding").value.trim(),
+        category: document.getElementById("dCategory").value,
+        priority: document.getElementById("dPriority").value,
+        contractor: document.getElementById("dContractor").value.trim(),
+        deadline: document.getElementById("dDeadline").value,
+        warrantyType: document.getElementById("dWarrantyType").value,
+        warrantyEnd: document.getElementById("dWarrantyEnd").value,
+        description: document.getElementById("dDescription").value.trim(),
+        status: "Aperto",
+        photo: photoData || ""
+      };
+      state.defects.unshift(newItem);
+      saveState();
+      renderAll();
+      document.getElementById("formDefect").reset();
+      document.getElementById("dDeadline").value = addDaysIso(21);
+      showToast("Difetto " + newItem.id + " salvato localmente.");
+    }
+
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function() { finalize(String(reader.result || "")); };
+      reader.readAsDataURL(file);
+    } else {
+      finalize("");
+    }
+  });
+
+  document.getElementById("defectsList").addEventListener("click", function(ev) {
+    var toggleId = ev.target.getAttribute("data-toggle-defect");
+    var delId = ev.target.getAttribute("data-del-defect");
+    if (toggleId) {
+      state.defects.forEach(function(d) {
+        if (d.id === toggleId) {
+          d.status = d.status === "Aperto" ? "In corso" : (d.status === "In corso" ? "Chiuso" : "Aperto");
+        }
+      });
+      saveState();
+      renderAll();
+      showToast("Stato aggiornato.");
+    } else if (delId) {
+      state.defects = state.defects.filter(function(d) { return d.id !== delId; });
+      saveState();
+      renderAll();
+      showToast("Voce rimossa.");
+    }
+  });
+
+  document.getElementById("formInspection").addEventListener("submit", function(ev) {
+    ev.preventDefault();
+    var nextNum = state.inspections.length + 14;
+    var item = {
+      id: "ORD-2026-" + String(nextNum),
+      building: document.getElementById("iBuilding").value.trim(),
+      inspector: document.getElementById("iInspector").value.trim(),
+      date: document.getElementById("iDate").value,
+      assignee: document.getElementById("iAssignee").value.trim(),
+      priority: document.getElementById("iPriority").value,
+      status: document.getElementById("iStatus").value,
+      notes: document.getElementById("iNotes").value.trim()
+    };
+    state.inspections.unshift(item);
+    saveState();
+    renderAll();
+    document.getElementById("formInspection").reset();
+    document.getElementById("iDate").value = addDaysIso(0);
+    showToast("Sopralluogo " + item.id + " registrato.");
+  });
+
+  document.getElementById("inspectionsList").addEventListener("click", function(ev) {
+    var genId = ev.target.getAttribute("data-gen-order");
+    var toggleId = ev.target.getAttribute("data-toggle-insp");
+    if (genId) {
+      var found = state.inspections.find(function(x) { return x.id === genId; });
+      if (!found) return;
+      var text = [
+        "ORDINE DI INTERVENTO — UFFICIO TECNICO COMUNALE (DEMO)",
+        "------------------------------------------------------",
+        "Riferimento:     " + found.id,
+        "Data rilievo:    " + formatDateCH(found.date),
+        "Stabile / Opera: " + found.building,
+        "Destinatario:    " + found.assignee,
+        "Urgenza:         " + found.priority,
+        "Tecnico UTC:     " + found.inspector,
+        "",
+        "Descrizione intervento richiesto:",
+        found.notes,
+        "",
+        "Si prega di confermare la presa in carico e la data di esecuzione rispondendo all'Ufficio Tecnico comunale.",
+        "Firma / Visto esecuzione: ___________________________"
+      ].join("\n");
+      document.getElementById("orderPre").textContent = text;
+      var box = document.getElementById("orderPreviewBox");
+      box.classList.add("visible");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else if (toggleId) {
+      state.inspections.forEach(function(i) {
+        if (i.id === toggleId) {
+          i.status = i.status === "Da inviare" ? "Assegnato" : (i.status === "Assegnato" ? "Eseguito" : "Da inviare");
+        }
+      });
+      saveState();
+      renderAll();
+      showToast("Stato ordine aggiornato.");
+    }
+  });
+
+  document.getElementById("btnCopyOrder").addEventListener("click", function() {
+    var txt = document.getElementById("orderPre").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { showToast("Ordine copiato negli appunti."); });
+    } else {
+      showToast("Seleziona e copia il testo dal riquadro.");
+    }
+  });
+  document.getElementById("btnCloseOrder").addEventListener("click", function() {
+    document.getElementById("orderPreviewBox").classList.remove("visible");
+  });
+
+  ["fSearch", "fStatus", "fCategory"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", renderDefects);
+    document.getElementById(id).addEventListener("change", renderDefects);
+  });
+  ["iSearch", "iFilterStatus"].forEach(function(id) {
+    document.getElementById(id).addEventListener("input", renderInspections);
+    document.getElementById(id).addEventListener("change", renderInspections);
+  });
+
+  document.getElementById("btnPrintTop").addEventListener("click", printReport);
+  document.getElementById("btnPrintTab3").addEventListener("click", printReport);
+  document.getElementById("btnCsvTop").addEventListener("click", exportCsv);
+  document.getElementById("btnCsvTab3").addEventListener("click", exportCsv);
+  document.getElementById("btnResetDemo").addEventListener("click", function() {
+    state = defaultState();
+    saveState();
+    renderAll();
+    showToast("Dati di esempio ripristinati.");
+  });
+
+  document.getElementById("dDeadline").value = addDaysIso(21);
+  document.getElementById("iDate").value = addDaysIso(0);
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
