@@ -1,6 +1,6 @@
 /* Daily Tap — service worker: cache offline degli asset locali. Nessuna richiesta verso terzi. */
 'use strict';
-var CACHE = 'daily-tap-v1';
+var CACHE = 'daily-tap-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './sw.js'];
 
 self.addEventListener('install', function (event) {
