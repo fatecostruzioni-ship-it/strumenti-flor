@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="it-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Immobiliare Flor — Radar Affari, Predittore & Verbali Ticino</title>
+<meta name="description" content="Demo interattiva locale per studi immobiliari e fiduciarie immobiliari in Ticino: radar segnali pre-mandato, predittore affare e rendimento, verbale consegna/riconsegna con quota danni, archivio dossier e registro visite.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Florian Shala — FATÉ Costruzioni, Via alla Gerra 1a, 6930 Bedano (TI)">
+<meta name="theme-color" content="#141414">
+<style>
+  :root {
+    --ivory: #F7F4EE;
+    --obsidian: #141414;
+    --gold: #C5A567;
+    --gold-dark: #9A7B3E;
+    --gold-soft: #F3ECDC;
+    --ink: #1F1F1F;
+    --muted: #6B665C;
+    --line: #E3DCCB;
+    --card: #FFFFFF;
+    --green: #1F7A3A;
+    --green-soft: #E8F5EC;
+    --amber: #A8650B;
+    --amber-soft: #FDF3E1;
+    --red: #A3261E;
+    --red-soft: #FBEAE8;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20,20,20,.05), 0 6px 18px rgba(20,20,20,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--gold-dark); }
+  .topbar { background: var(--obsidian); color: var(--ivory); padding: 14px 16px 12px; border-bottom: 3px solid var(--gold); }
+  .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand-mark { width: 42px; height: 42px; border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-size: 20px; flex: none; }
+  .brand-text { flex: 1 1 220px; min-width: 0; }
+  .brand-kicker { color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .brand-title { font-family: Georgia, "Times New Roman", serif; font-size: 21px; line-height: 1.2; margin: 2px 0 0; font-weight: 500; }
+  .brand-sub { font-size: 12.5px; color: #CFC8B8; margin-top: 2px; }
+  .studio-box { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
+  .studio-box label { font-size: 12px; color: #CFC8B8; white-space: nowrap; }
+  .studio-box input { background: #1F1F1F; color: var(--ivory); border: 1px solid #3A3A3A; border-radius: 8px; padding: 8px 10px; font-size: 14px; width: 100%; max-width: 260px; }
+  .studio-box input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .demo-banner { background: var(--gold-soft); border-bottom: 1px solid var(--line); color: #5A4A26; font-size: 13px; padding: 8px 16px; }
+  .demo-banner div { max-width: 1180px; margin: 0 auto; }
+  .tabs { position: sticky; top: 0; z-index: 20; background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .tabs-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; -webkit-overflow-scrolling: touch; }
+  .tab-btn { flex: none; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 14px; font-size: 14px; cursor: pointer; font-weight: 500; }
+  .tab-btn[aria-selected="true"] { background: var(--obsidian); color: var(--gold); border-color: var(--obsidian); }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px 12px 40px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  h2.sec { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 24px; margin: 4px 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+  .grid { display: grid; gap: 12px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  }
+  label.f { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  input[type=text], input[type=number], input[type=date], input[type=email], select, textarea {
+    width: 100%; border: 1px solid #D6CFBE; border-radius: 9px; padding: 10px 11px; font-size: 16px; background: #fff; color: var(--ink); font-family: inherit;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; border: 1px solid var(--obsidian); background: var(--obsidian); color: var(--ivory); padding: 10px 14px; font-size: 14px; cursor: pointer; font-weight: 500; text-decoration: none; }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--obsidian); }
+  .btn.ghost { background: #fff; color: var(--ink); border-color: #CFC6B2; }
+  .btn.small { padding: 7px 10px; font-size: 13px; border-radius: 8px; }
+  .btn.danger { background: #fff; color: var(--red); border-color: #E3B9B5; }
+  .btn:active { transform: translateY(1px); }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .sources { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .sources { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .sources { grid-template-columns: repeat(4, 1fr); } }
+  .source { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #FFFDF9; }
+  .source .tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .source strong { display: block; margin: 3px 0 4px; font-size: 14.5px; }
+  .source p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .source a { font-size: 13px; font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: var(--obsidian); color: var(--ivory); border-radius: 12px; padding: 12px; }
+  .kpi .v { font-family: Georgia, serif; font-size: 26px; color: var(--gold); line-height: 1.1; }
+  .kpi .l { font-size: 12px; color: #CFC8B8; margin-top: 3px; }
+  .signal { border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .signal.hot { border-left-color: var(--red); }
+  .signal.warm { border-left-color: var(--amber); }
+  .signal-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+  .signal h4 { margin: 0; font-size: 15.5px; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .score { flex: none; text-align: center; min-width: 58px; }
+  .score .n { font-family: Georgia, serif; font-size: 24px; line-height: 1; }
+  .score .t { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); color: #5A4A26; margin: 6px 4px 0 0; }
+  .pill.demo { background: #EEEAE1; color: #555; }
+  .signal p.desc { margin: 8px 0 0; font-size: 13.5px; }
+  .output { white-space: pre-wrap; background: #FFFDF9; border: 1px dashed #CFC6B2; border-radius: 10px; padding: 12px; font-size: 14px; margin-top: 10px; }
+  .semaforo { display: flex; gap: 8px; margin: 6px 0 12px; }
+  .luce { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); background: #FAF8F3; font-weight: 600; }
+  .luce.on.verde { background: var(--green); color: #fff; border-color: var(--green); }
+  .luce.on.giallo { background: #D9A21B; color: #1a1a1a; border-color: #D9A21B; }
+  .luce.on.rosso { background: var(--red); color: #fff; border-color: var(--red); }
+  .result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .result-grid { grid-template-columns: repeat(3, 1fr); } }
+  .res { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #FFFDF9; }
+  .res .l { font-size: 12px; color: var(--muted); }
+  .res .v { font-size: 19px; font-weight: 600; margin-top: 2px; }
+  .res .n { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .room { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; }
+  .room-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; cursor: pointer; font-weight: 600; }
+  .room-b { padding: 0 12px 12px; }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item-grid { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 760px) { .item-grid { grid-template-columns: 2fr 1.4fr .8fr .8fr 1fr 1.2fr; } }
+  .quota { font-size: 13px; margin-top: 6px; }
+  .quota b { color: var(--obsidian); }
+  .photos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .photos img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  canvas.sig { width: 100%; height: 150px; border: 1px dashed #B9AF98; border-radius: 10px; background: #fff; touch-action: none; display: block; }
+  .check { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--gold-dark); }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .warn { background: var(--amber-soft); border: 1px solid #EBD3A3; color: #6B4708; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .ok { color: var(--green); font-weight: 600; }
+  .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--obsidian); color: var(--ivory); padding: 10px 16px; border-radius: 999px; font-size: 14px; border: 1px solid var(--gold); display: none; z-index: 50; max-width: 92vw; }
+  footer.site-footer { background: var(--obsidian); color: #CFC8B8; font-size: 12.5px; padding: 18px 16px; border-top: 3px solid var(--gold); }
+  footer .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+  footer a { color: var(--gold); text-decoration: none; }
+  #printRoot { display: none; }
+  @media print {
+    body > *:not(#printRoot) { display: none !important; }
+    #printRoot { display: block !important; color: #000; font-size: 12px; }
+    #printRoot h1 { font-family: Georgia, serif; font-weight: 500; font-size: 22px; margin: 0 0 4px; }
+    #printRoot .p-head { border-bottom: 2px solid #C5A567; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    #printRoot .p-brand { letter-spacing: .16em; text-transform: uppercase; font-size: 10px; color: #7A6230; }
+    #printRoot table { font-size: 11.5px; }
+    #printRoot th, #printRoot td { border: 1px solid #bbb; }
+    #printRoot img.sig-img { height: 70px; }
+    #printRoot .photos img { width: 110px; height: 110px; object-fit: cover; margin: 3px; }
+    #printRoot .small { font-size: 10px; color: #444; }
+    @page { margin: 14mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark" aria-hidden="true">F</div>
+    <div class="brand-text">
+      <div class="brand-kicker">Immobiliare Flor · Ticino</div>
+      <h1 class="brand-title" id="studioTitle">Studio Immobiliare Flor</h1>
+      <div class="brand-sub">Radar Affari · Predittore & Rendimento · Verbali su tablet · Archivio dossier</div>
+    </div>
+    <div class="studio-box">
+      <label for="studioName">Nome studio</label>
+      <input type="text" id="studioName" maxlength="60" placeholder="Es. nome del tuo studio" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="demo-banner"><div><strong>Ambiente dimostrativo.</strong> Tutti i segnali, gli immobili, i mappali e le persone mostrati sono <strong>dati demo inventati</strong>. I calcoli sono indicativi e non sostituiscono perizia, notaio o consulenza fiscale. Elaborazione 100% nel browser: nessun dato viene inviato a server esterni.</div></div>
+
+<nav class="tabs" aria-label="Sezioni">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab-btn" role="tab" data-tab="radar" aria-selected="true">1 · Radar Affari</button>
+    <button class="tab-btn" role="tab" data-tab="pred" aria-selected="false">2 · Predittore 60s</button>
+    <button class="tab-btn" role="tab" data-tab="verb" aria-selected="false">3 · Verbale chiavi</button>
+    <button class="tab-btn" role="tab" data-tab="arch" aria-selected="false">4 · Archivio & Visite</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== TAB 1 RADAR ===================== -->
+<section class="panel active" id="panel-radar" role="tabpanel">
+  <h2 class="sec">Radar Affari & Segnali Pre-Mandato Ticino</h2>
+  <p class="lead">Quattro fonti pubbliche svizzere dove compaiono proprietari e immobili <em>prima</em> che arrivino sui portali. La demo mostra come lo studio li trasforma in contatti: apri la fonte ufficiale, registra il segnale, genera lo script di contatto e mandalo al Predittore.</p>
+
+  <div class="sources">
+    <div class="source">
+      <div class="tag">Fonte A</div>
+      <strong>Aste immobiliari UEF / Fallimenti TI</strong>
+      <p>Avvisi d'asta degli Uffici di esecuzione e fallimenti. Date, condizioni e perizie sono pubbliche.</p>
+      <a href="https://www.ti.ch/aste" target="_blank" rel="noopener">ti.ch/aste ↗</a>
+    </div>
+    <div class="source">
+      <div class="tag">Fonte B</div>
+      <strong>Liquidazioni societarie FUSC</strong>
+      <p>Scioglimenti e liquidazioni di società nel Foglio ufficiale svizzero di commercio; se la società possiede immobili, può esserci un mandato di vendita.</p>
+      <a href="https://www.shab.ch/" target="_blank" rel="noopener">shab.ch ↗</a>
+    </div>
+    <div class="source">
+      <div class="tag">Fonte C</div>
+      <strong>Domande di costruzione (Foglio ufficiale TI)</strong>
+      <p>Pubblicazioni comunali e cantonali: nuovi progetti e proprietari che costruiscono, ristrutturano o potrebbero vendere.</p>
+      <a href="https://www.foglioufficiale.ti.ch/" target="_blank" rel="noopener">foglioufficiale.ti.ch ↗</a>
+    </div>
+    <div class="source">
+      <div class="tag">Fonte D</div>
+      <strong>Annunci privati "stanchi"</strong>
+      <p>Annunci di privati online da oltre 90 giorni o con ribassi di prezzo: proprietari spesso aperti a un mandato.</p>
+      <span class="note">Portali privati: consultazione manuale, nel rispetto delle loro condizioni d'uso.</span>
+    </div>
+  </div>
+
+  <div class="kpis" id="radarKpis" style="margin-top:14px;"></div>
+
+  <div class="card">
+    <h3>Filtri</h3>
+    <div class="grid grid-4">
+      <div><label class="f" for="fDist">Distretto</label>
+        <select id="fDist"><option value="">Tutti</option><option>Luganese</option><option>Locarnese</option><option>Bellinzonese</option><option>Mendrisiotto</option></select></div>
+      <div><label class="f" for="fType">Tipo segnale</label>
+        <select id="fType"><option value="">Tutti</option><option value="A">A · Asta UEF</option><option value="B">B · Liquidazione FUSC</option><option value="C">C · Domanda di costruzione</option><option value="D">D · Annuncio privato stanco</option></select></div>
+      <div><label class="f" for="fScore">Urgenza minima (0–100)</label>
+        <input type="number" id="fScore" min="0" max="100" value="0"></div>
+      <div><label class="f" for="fSort">Ordina per</label>
+        <select id="fSort"><option value="score">Urgenza (alta → bassa)</option><option value="date">Più recenti</option></select></div>
+    </div>
+  </div>
+
+  <div id="signalList"></div>
+
+  <div class="card">
+    <h3>Registra un segnale trovato sulle fonti</h3>
+    <p class="note" style="margin-top:-4px;">Inserisci ciò che hai letto sulla fonte ufficiale. Il punteggio di urgenza è calcolato con una regola trasparente (vedi sotto).</p>
+    <div class="grid grid-3">
+      <div><label class="f" for="nType">Tipo segnale</label>
+        <select id="nType"><option value="A">A · Asta UEF</option><option value="B">B · Liquidazione FUSC</option><option value="C">C · Domanda di costruzione</option><option value="D">D · Annuncio privato stanco</option></select></div>
+      <div><label class="f" for="nDist">Distretto</label>
+        <select id="nDist"><option>Luganese</option><option>Locarnese</option><option>Bellinzonese</option><option>Mendrisiotto</option></select></div>
+      <div><label class="f" for="nPlace">Comune / zona</label><input type="text" id="nPlace" placeholder="Es. Locarno"></div>
+      <div><label class="f" for="nTitle">Oggetto</label><input type="text" id="nTitle" placeholder="Es. Casa unifamiliare 5.5 locali"></div>
+      <div><label class="f" for="nPrice">Prezzo / stima (CHF)</label><input type="number" id="nPrice" min="0" placeholder="0"></div>
+      <div><label class="f" for="nM2">Superficie (m²)</label><input type="number" id="nM2" min="0" placeholder="0"></div>
+      <div><label class="f" for="nDays">Giorni online / dalla pubblicazione</label><input type="number" id="nDays" min="0" value="0"></div>
+      <div><label class="f" for="nDrop">Ribasso di prezzo (%)</label><input type="number" id="nDrop" min="0" max="90" value="0"></div>
+      <div><label class="f" for="nDate">Data evento / asta</label><input type="date" id="nDate"></div>
+    </div>
+    <div style="margin-top:8px;"><label class="f" for="nNote">Nota (riferimento pubblicazione, mappale, ecc.)</label><input type="text" id="nNote" placeholder="Es. FU n. … del …"></div>
+    <div class="row-actions">
+      <button class="btn gold" id="addSignal">Aggiungi al Radar</button>
+    </div>
+    <p class="note">Punteggio urgenza (0–100) = base per tipo (Asta 70, Liquidazione 55, Domanda di costruzione 40, Annuncio privato 35) + fino a 15 punti per anzianità (1 punto ogni 10 giorni) + fino a 15 punti per ribasso (1,5 punti per ogni % di ribasso). È un indicatore operativo interno, non una previsione statistica.</p>
+  </div>
+
+  <div class="card" id="scriptCard" style="display:none;">
+    <h3>Script di contatto proprietario</h3>
+    <p class="note">Bozza consulenziale da rileggere e adattare. Nessun invio automatico: copiala e usala tu.</p>
+    <div class="output" id="scriptOut"></div>
+    <div class="row-actions"><button class="btn ghost" id="copyScript">Copia testo</button></div>
+  </div>
+</section>
+
+<!-- ===================== TAB 2 PREDITTORE ===================== -->
+<section class="panel" id="panel-pred" role="tabpanel">
+  <h2 class="sec">Predittore Affare & Rendimento in 60 secondi</h2>
+  <p class="lead">Confronto del prezzo al m² con la media di mercato del distretto, rendimento lordo e netto, stima indicativa della TUI del venditore e provvigione di mediazione.</p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Dati dell'immobile</h3>
+      <div class="grid grid-2">
+        <div><label class="f" for="pDist">Distretto</label>
+          <select id="pDist"><option value="Luganese">Luganese</option><option value="Locarnese">Locarnese</option><option value="Bellinzonese">Bellinzonese</option><option value="Mendrisiotto">Mendrisiotto</option><option value="Ticino">Ticino (media cantonale)</option></select></div>
+        <div><label class="f" for="pKind">Tipo</label>
+          <select id="pKind"><option value="appartamento">Appartamento</option><option value="casa">Casa</option></select></div>
+        <div><label class="f" for="pLabel">Riferimento (facoltativo)</label><input type="text" id="pLabel" placeholder="Es. DEMO-LUG-014"></div>
+        <div><label class="f" for="pPrice">Prezzo richiesto (CHF)</label><input type="number" id="pPrice" min="0" value="640000"></div>
+        <div><label class="f" for="pM2">Superficie (m²)</label><input type="number" id="pM2" min="1" value="95"></div>
+        <div><label class="f" for="pRooms">Locali</label><input type="number" id="pRooms" min="0" step="0.5" value="3.5"></div>
+        <div><label class="f" for="pRent">Affitto mensile stimato (CHF)</label><input type="number" id="pRent" min="0" value="2200"></div>
+        <div><label class="f" for="pReno">Budget ristrutturazione (CHF)</label><input type="number" id="pReno" min="0" value="40000"></div>
+        <div><label class="f" for="pYears">Anni di possesso del venditore</label><input type="number" id="pYears" min="0" value="7"></div>
+        <div><label class="f" for="pBuy">Prezzo d'acquisto originario del venditore (CHF, facoltativo)</label><input type="number" id="pBuy" min="0" placeholder="Per stimare la TUI"></div>
+      </div>
+      <h3 style="margin-top:14px;">Ipotesi di finanziamento e costi (modificabili)</h3>
+      <div class="grid grid-3">
+        <div><label class="f" for="pLtv">Quota ipotecaria (%)</label><input type="number" id="pLtv" min="0" max="100" value="80"></div>
+        <div><label class="f" for="pRate">Tasso ipotecario (%)</label><input type="number" id="pRate" min="0" step="0.01" value="1.84"></div>
+        <div><label class="f" for="pMaint">Manutenzione + riserva (%)</label><input type="number" id="pMaint" min="0" step="0.1" value="1.0"></div>
+      </div>
+      <p class="note">Tasso predefinito 1,84% = media del fisso a 10 anni su 50 istituti, rilevazione RealAdvisor Finance del 24.12.2026 (forbice 1,50–2,14%). Manutenzione + riserva 1,0% del costo totale: ipotesi modificabile, non un valore normativo.</p>
+    </div>
+
+    <div class="card">
+      <h3>Esito</h3>
+      <div class="semaforo" id="semaforo">
+        <div class="luce verde" data-k="verde">Sottoprezzo</div>
+        <div class="luce giallo" data-k="giallo">In linea</div>
+        <div class="luce rosso" data-k="rosso">Fuori mercato</div>
+      </div>
+      <div class="result-grid" id="predResults"></div>
+      <p class="note" id="benchNote" style="margin-top:10px;"></p>
+      <div class="row-actions">
+        <button class="btn gold" id="printDeal">Stampa Scheda Affare PDF</button>
+      </div>
+      <div class="warn" style="margin-top:10px;">Soglie del semaforo (convenzione della demo): <strong>Sottoprezzo</strong> se il prezzo al m² è almeno 8% sotto la media; <strong>In linea</strong> tra −8% e +8%; <strong>Fuori mercato</strong> oltre +8%. Medie di mercato: prezzi immobiliari properti, dicembre 2026. Una media non è una perizia: vista, stato, piano e standard possono spostare molto il valore.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TAB 3 VERBALE ===================== -->
+<section class="panel" id="panel-verb" role="tabpanel">
+  <h2 class="sec">Verbale di Consegna / Riconsegna Chiavi</h2>
+  <p class="lead">Controllo locale per locale sul tablet, foto, letture contatori, quota danni a carico dell'inquilino secondo la tabella paritetica della durata di vita e firme sullo schermo. Riferimenti: art. 267 e 267a CO (restituzione e verifica dello stato).</p>
+
+  <div class="card">
+    <h3>Dati del verbale</h3>
+    <div class="grid grid-3">
+      <div><label class="f" for="vType">Tipo</label><select id="vType"><option>Consegna (inizio locazione)</option><option>Riconsegna (fine locazione)</option></select></div>
+      <div><label class="f" for="vDate">Data</label><input type="date" id="vDate"></div>
+      <div><label class="f" for="vAddr">Oggetto / indirizzo</label><input type="text" id="vAddr" value="Appartamento 3.5 locali, Via Demo 12, 6900 Lugano (DEMO)"></div>
+      <div><label class="f" for="vTenant">Conduttore</label><input type="text" id="vTenant" value="Conduttore demo"></div>
+      <div><label class="f" for="vLand">Locatore / amministrazione</label><input type="text" id="vLand" value=""></div>
+      <div><label class="f" for="vStart">Inizio locazione (per anzianità)</label><input type="date" id="vStart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Lettura contatori e chiavi</h3>
+    <div class="grid grid-4">
+      <div><label class="f" for="mEle">Elettricità (kWh)</label><input type="text" id="mEle" inputmode="decimal"></div>
+      <div><label class="f" for="mWater">Acqua (m³)</label><input type="text" id="mWater" inputmode="decimal"></div>
+      <div><label class="f" for="mHeat">Riscaldamento</label><input type="text" id="mHeat" inputmode="decimal"></div>
+      <div><label class="f" for="mKeys">Chiavi consegnate (n.)</label><input type="number" id="mKeys" min="0"></div>
+    </div>
+  </div>
+
+  <div id="rooms"></div>
+  <div class="row-actions" style="margin-bottom:14px;">
+    <button class="btn ghost" id="addRoom">+ Aggiungi locale</button>
+  </div>
+
+  <div class="card">
+    <h3>Riepilogo quote</h3>
+    <div class="result-grid" id="verbSummary"></div>
+    <p class="note">Quota a carico del conduttore = costo di sostituzione × (durata di vita − età) ÷ durata di vita, solo se il danno supera la normale usura. Se l'età raggiunge o supera la durata di vita, il costo resta al locatore (normale usura). Durate indicative: tabella paritetica della durata di vita (Associazione svizzera dei proprietari fondiari e Associazione inquilini), pubblicata da HEV Ticino.</p>
+  </div>
+
+  <div class="card">
+    <h3>Firme</h3>
+    <div class="grid grid-2">
+      <div><label class="f">Conduttore</label><canvas class="sig" id="sigTenant"></canvas><div class="row-actions"><button class="btn ghost small" data-clear="sigTenant">Cancella</button></div></div>
+      <div><label class="f">Locatore / rappresentante</label><canvas class="sig" id="sigLand"></canvas><div class="row-actions"><button class="btn ghost small" data-clear="sigLand">Cancella</button></div></div>
+    </div>
+    <div style="margin-top:10px;"><label class="f" for="vObs">Osservazioni</label><textarea id="vObs" placeholder="Riserve, accordi, termine per eventuali contestazioni…"></textarea></div>
+    <div class="row-actions">
+      <button class="btn gold" id="printVerb">Stampa Verbale PDF</button>
+      <button class="btn ghost" id="saveVerb">Salva verbale in archivio locale</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TAB 4 ARCHIVIO ===================== -->
+<section class="panel" id="panel-arch" role="tabpanel">
+  <h2 class="sec">Archivio Mappali, Dossier Vendita & Registro Visite</h2>
+  <p class="lead">Checklist del dossier per ogni mappale o unità PPP e registro delle visite a prova di "scavalco" del mediatore (art. 412–413 CO: la provvigione è dovuta se il contratto si conclude grazie all'indicazione o all'interposizione del mediatore).</p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Nuovo dossier</h3>
+      <div class="grid grid-2">
+        <div><label class="f" for="dMap">Mappale / PPP</label><input type="text" id="dMap" placeholder="Es. Mapp. 0000 (DEMO)"></div>
+        <div><label class="f" for="dCom">Comune</label><input type="text" id="dCom" placeholder="Es. Bellinzona"></div>
+        <div><label class="f" for="dOwner">Proprietario (mandante)</label><input type="text" id="dOwner"></div>
+        <div><label class="f" for="dMand">Data mandato di mediazione</label><input type="date" id="dMand"></div>
+        <div><label class="f" for="dExcl">Tipo mandato</label><select id="dExcl"><option>Esclusiva</option><option>Non esclusivo</option></select></div>
+        <div><label class="f" for="dPrice">Prezzo richiesto (CHF)</label><input type="number" id="dPrice" min="0"></div>
+      </div>
+      <div class="row-actions"><button class="btn gold" id="addDossier">Crea dossier</button></div>
+    </div>
+    <div class="card">
+      <h3>Backup locale (nLPD)</h3>
+      <p class="note">I dati restano solo in questo browser (localStorage). Esporta regolarmente un backup: svuotare il browser cancella i dati.</p>
+      <div class="row-actions">
+        <button class="btn" id="expJson">Esporta backup JSON</button>
+        <label class="btn ghost" for="impJson" style="cursor:pointer;">Ripristina da JSON</label>
+        <input type="file" id="impJson" accept="application/json,.json" style="display:none;">
+        <button class="btn ghost" id="expCsvD">CSV dossier</button>
+        <button class="btn ghost" id="expCsvV">CSV visite</button>
+        <button class="btn danger" id="resetDemo">Ripristina dati demo</button>
+      </div>
+      <p class="note" id="storageInfo" style="margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <div id="dossierList"></div>
+
+  <div class="card">
+    <h3>Registro visite</h3>
+    <div class="grid grid-3">
+      <div><label class="f" for="viDos">Dossier</label><select id="viDos"></select></div>
+      <div><label class="f" for="viName">Interessato</label><input type="text" id="viName" placeholder="Nome e cognome"></div>
+      <div><label class="f" for="viContact">Contatto (email / tel.)</label><input type="text" id="viContact"></div>
+      <div><label class="f" for="viDate">Data visita</label><input type="date" id="viDate"></div>
+      <div><label class="f" for="viAgent">Accompagnato da</label><input type="text" id="viAgent"></div>
+      <div><label class="f" for="viNote">Esito / nota</label><input type="text" id="viNote"></div>
+    </div>
+    <div class="check"><input type="checkbox" id="viSign"><label for="viSign">L'interessato ha firmato la conferma di visita tramite lo studio</label></div>
+    <div class="row-actions"><button class="btn gold" id="addVisit">Registra visita</button><button class="btn ghost" id="printVisits">Stampa registro visite PDF</button></div>
+    <div class="table-wrap" style="margin-top:10px;"><table id="visitTable"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>Verbali salvati</h3>
+    <div class="table-wrap"><table id="savedVerbs"></table></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:#F7F4EE;">Immobiliare Flor</strong> · Florian Shala · FATÉ Costruzioni · Via alla Gerra 1a, 6930 Bedano (TI) · Demo locale, dati dimostrativi</div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;"><a href="../">Strumenti Flor</a><a href="../note-legali/">Note legali</a><a href="../privacy/">Protezione dei dati (nLPD)</a></div>
+  </div>
+</footer>
+
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "studio_immobiliare_flor_v1";
+
+  /* ---------- Riferimenti verificati ---------- */
+  var BENCH = {
+    Luganese:     { appartamento: 7543, casa: 6056 },
+    Locarnese:    { appartamento: 7421, casa: 7149 },
+    Bellinzonese: { appartamento: 6598, casa: null },
+    Mendrisiotto: { appartamento: 6397, casa: null },
+    Ticino:       { appartamento: 6766, casa: 5892 }
+  };
+  var BENCH_SRC = "Fonte medie: prezzi immobiliari properti, dicembre 2026.";
+  /* TUI Ticino: aliquota proporzionale secondo la durata di proprietà (art. 123 ss. LT TI) */
+  var TUI = [[1,31],[2,30],[3,29],[4,28],[5,27],[6,26],[7,23],[8,20],[9,17],[10,14],[11,11],[12,10],[13,9],[14,8],[15,7],[20,6],[30,5],[Infinity,4]];
+  /* Tabella paritetica durata di vita (estratto, HEV Ticino) */
+  var LIFE = [
+    ["Pittura a dispersione / a colla / acrilico (bianco fisso)", 8],
+    ["Pitture acriliche, resina alchidica e sintetica", 15],
+    ["Carta da parati grezza, stampata o tinteggiata", 10],
+    ["Moquette qualità media", 10],
+    ["Laminato qualità media (classe 32)", 15],
+    ["Laminato qualità superiore (classe 33)", 25],
+    ["Parquet massiccio, listoni in legno duro", 40],
+    ["Parquet multistrato", 30],
+    ["Sigillatura / oliatura parquet", 10],
+    ["Piastrelle ceramica pavimento (grès, maiolica)", 30],
+    ["Gomma, linoleum, PVC puro, vinile", 20],
+    ["Porte interne legno massiccio", 30],
+    ["Porte interne derivati del legno", 25],
+    ["Frigorifero con vano congelatore", 10],
+    ["Piano di cottura vetroceramica / induzione", 15],
+    ["Lavastoviglie", 15],
+    ["Cappa aspirante con filtro metallico", 10],
+    ["Mobili cucina compensato / laminato / MDF", 15],
+    ["Rubinetteria cucina", 20],
+    ["Vasca / piatto doccia acrilico", 25],
+    ["Lavabo / WC / bidet in ceramica", 35],
+    ["Miscelatori cromati", 20],
+    ["Guarnizioni rubinetteria", 6],
+    ["Cabina doccia pannelli in vetro", 25],
+    ["Lavatrice nell'appartamento", 15],
+    ["Sigillature giunti bagno", 8],
+    ["Tapparelle avvolgibili in alluminio", 30],
+    ["Lamelle interne", 15]
+  ];
+  var TYPE_LABEL = { A: "Asta UEF", B: "Liquidazione FUSC", C: "Domanda di costruzione", D: "Annuncio privato stanco" };
+  var TYPE_BASE = { A: 70, B: 55, C: 40, D: 35 };
+  var TYPE_SRC = { A: "https://www.ti.ch/aste", B: "https://www.shab.ch/", C: "https://www.foglioufficiale.ti.ch/", D: "" };
+
+  /* ---------- Utilità ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[c]; }); }
+  function num(v) { var n = parseFloat(String(v).replace(/'/g, "").replace(",", ".")); return isFinite(n) ? n : 0; }
+  function chf(n, d) { if (!isFinite(n)) return "—"; d = d == null ? 0 : d; var s = n.toFixed(d); var p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'"); return "CHF " + p.join("."); }
+  function pct(n, d) { return isFinite(n) ? n.toFixed(d == null ? 2 : d).replace(".", ",") + "%" : "—"; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function todayIso() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function addDays(days) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function fmtDate(iso) { if (!iso) return "—"; var p = iso.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso; }
+  var toastT;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = "none"; }, 2600); }
+  function download(name, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function csvCell(v) { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function toCsv(rows) { return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(";"); }).join("\n"); }
+
+  /* ---------- Stato ---------- */
+  function demoSignals() {
+    return [
+      { id: "demo-1", demo: true, type: "A", dist: "Luganese", place: "Lugano (DEMO)", title: "Appartamento PPP 4.5 locali — asta pubblica", price: 690000, m2: 112, days: 12, drop: 0, date: addDays(24), note: "Avviso d'asta dimostrativo", created: todayIso() },
+      { id: "demo-2", demo: true, type: "B", dist: "Locarnese", place: "Locarno (DEMO)", title: "Società immobiliare in liquidazione — stabile plurifamiliare", price: 0, m2: 0, days: 6, drop: 0, date: "", note: "Pubblicazione FUSC dimostrativa", created: todayIso() },
+      { id: "demo-3", demo: true, type: "C", dist: "Bellinzonese", place: "Bellinzona (DEMO)", title: "Domanda di costruzione — ristrutturazione casa unifamiliare", price: 0, m2: 0, days: 3, drop: 0, date: "", note: "Pubblicazione FU dimostrativa", created: todayIso() },
+      { id: "demo-4", demo: true, type: "D", dist: "Mendrisiotto", place: "Mendrisio (DEMO)", title: "Casa 5.5 locali venduta da privato", price: 980000, m2: 165, days: 134, drop: 6, date: "", note: "Online da oltre 90 giorni, 1 ribasso", created: todayIso() },
+      { id: "demo-5", demo: true, type: "D", dist: "Luganese", place: "Lugano (DEMO)", title: "Appartamento 3.5 locali venduto da privato", price: 720000, m2: 88, days: 97, drop: 4, date: "", note: "Online da oltre 90 giorni", created: todayIso() },
+      { id: "demo-6", demo: true, type: "A", dist: "Locarnese", place: "Locarno (DEMO)", title: "Casa unifamiliare — asta fallimentare", price: 0, m2: 140, days: 20, drop: 0, date: addDays(38), note: "Avviso d'asta dimostrativo", created: todayIso() }
+    ];
+  }
+  function demoDossiers() {
+    return [
+      { id: "dos-1", demo: true, map: "Mapp. 0001 (DEMO)", com: "Lugano", owner: "Proprietario demo A", mand: addDays(-40), excl: "Esclusiva", price: 890000,
+        checks: { rfd: true, rfdPegni: true, cece: false, ipo: true, ppp: false, lafe: true, tui: true, mandato: true } },
+      { id: "dos-2", demo: true, map: "PPP 0002-4 (DEMO)", com: "Locarno", owner: "Proprietario demo B", mand: addDays(-15), excl: "Non esclusivo", price: 640000,
+        checks: { rfd: true, rfdPegni: false, cece: false, ipo: false, ppp: true, lafe: false, tui: false, mandato: true } }
+    ];
+  }
+  function demoVisits() {
+    return [
+      { id: "vis-1", demo: true, dos: "dos-1", name: "Interessato demo 1", contact: "interessato1@example.com", date: addDays(-20), agent: "Consulente demo", note: "Seconda visita richiesta", signed: true },
+      { id: "vis-2", demo: true, dos: "dos-2", name: "Interessato demo 2", contact: "+41 00 000 00 00", date: addDays(-8), agent: "Consulente demo", note: "In attesa di offerta", signed: true }
+    ];
+  }
+  function defaultRooms() {
+    return [
+      { id: uid(), name: "Entrata / corridoio", items: [mkItem("Pittura a dispersione / a colla / acrilico (bianco fisso)", 8), mkItem("Parquet multistrato", 30)] },
+      { id: uid(), name: "Soggiorno", items: [mkItem("Pittura a dispersione / a colla / acrilico (bianco fisso)", 8), mkItem("Parquet massiccio, listoni in legno duro", 40)] },
+      { id: uid(), name: "Cucina", items: [mkItem("Piano di cottura vetroceramica / induzione", 15), mkItem("Lavastoviglie", 15), mkItem("Frigorifero con vano congelatore", 10)] },
+      { id: uid(), name: "Bagno", items: [mkItem("Miscelatori cromati", 20), mkItem("Sigillature giunti bagno", 8)] },
+      { id: uid(), name: "Camera", items: [mkItem("Pittura a dispersione / a colla / acrilico (bianco fisso)", 8), mkItem("Laminato qualità media (classe 32)", 15)] }
+    ];
+  }
+  function mkItem(comp, life) { return { id: uid(), comp: comp, life: life, age: 0, cost: 0, state: "ok", photos: [] }; }
+
+  function defaultState() {
+    return { studio: "Studio Immobiliare Flor", signals: demoSignals(), dossiers: demoDossiers(), visits: demoVisits(), verbs: [],
+      verb: { type: "Riconsegna (fine locazione)", date: todayIso(), start: "", rooms: defaultRooms() } };
+  }
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { state = null; }
+  if (!state || !state.signals) state = defaultState();
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { toast("Memoria locale piena: esporta un backup ed elimina foto non necessarie."); }
+    var info = $("storageInfo");
+    if (info) { var kb = 0; try { kb = Math.round((localStorage.getItem(KEY) || "").length / 1024); } catch (e) {} info.textContent = "Spazio usato in questo browser: circa " + kb + " KB · Segnali: " + state.signals.length + " · Dossier: " + state.dossiers.length + " · Visite: " + state.visits.length + " · Verbali salvati: " + state.verbs.length; }
+  }
+
+  /* ---------- Studio personalizzato ---------- */
+  function studioName() { return (state.studio || "").trim() || "Studio Immobiliare Flor"; }
+  function applyStudio() {
+    $("studioTitle").textContent = studioName();
+    document.title = studioName() + " — Radar Affari, Predittore & Verbali Ticino";
+    if (!$("vLand").value) $("vLand").value = studioName();
+  }
+  $("studioName").addEventListener("input", function () { var prev = studioName(); state.studio = this.value; if ($("vLand").value === prev || !$("vLand").value) $("vLand").value = studioName(); applyStudio(); save(); });
+
+  /* ---------- Tabs ---------- */
+  function showTab(name) {
+    document.querySelectorAll(".tab-btn").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
+
+  /* ================= TAB 1: RADAR ================= */
+  function urgency(s) {
+    var base = TYPE_BASE[s.type] || 30;
+    var age = Math.min(15, Math.floor(num(s.days) / 10));
+    var drop = Math.min(15, num(s.drop) * 1.5);
+    return Math.max(0, Math.min(100, Math.round(base + age + drop)));
+  }
+  function renderKpis() {
+    var list = state.signals;
+    var hot = list.filter(function (s) { return urgency(s) >= 70; }).length;
+    var aste = list.filter(function (s) { return s.type === "A"; }).length;
+    var stanchi = list.filter(function (s) { return s.type === "D" && num(s.days) > 90; }).length;
+    $("radarKpis").innerHTML =
+      '<div class="kpi"><div class="v">' + list.length + '</div><div class="l">Segnali nel radar</div></div>' +
+      '<div class="kpi"><div class="v">' + hot + '</div><div class="l">Urgenza ≥ 70</div></div>' +
+      '<div class="kpi"><div class="v">' + aste + '</div><div class="l">Aste UEF</div></div>' +
+      '<div class="kpi"><div class="v">' + stanchi + '</div><div class="l">Annunci privati > 90 giorni</div></div>';
+  }
+  function renderSignals() {
+    var d = $("fDist").value, t = $("fType").value, minS = num($("fScore").value), sort = $("fSort").value;
+    var list = state.signals.filter(function (s) { return (!d || s.dist === d) && (!t || s.type === t) && urgency(s) >= minS; });
+    list.sort(function (a, b) { return sort === "date" ? String(b.created).localeCompare(String(a.created)) : urgency(b) - urgency(a); });
+    var html = list.map(function (s) {
+      var u = urgency(s);
+      var cls = u >= 70 ? "hot" : (u >= 50 ? "warm" : "");
+      var src = TYPE_SRC[s.type];
+      return '<article class="signal ' + cls + '">' +
+        '<div class="signal-head"><div><h4>' + esc(s.title) + '</h4>' +
+        '<div class="meta">' + esc(s.place) + ' · ' + esc(s.dist) + (s.price ? ' · ' + chf(s.price) : '') + (s.m2 ? ' · ' + s.m2 + ' m²' : '') + (s.date ? ' · data: ' + fmtDate(s.date) : '') + '</div>' +
+        '<span class="pill">' + esc(TYPE_LABEL[s.type]) + '</span>' +
+        (s.days ? '<span class="pill">' + s.days + ' giorni</span>' : '') +
+        (s.drop ? '<span class="pill">ribasso ' + String(s.drop).replace(".", ",") + '%</span>' : '') +
+        (s.demo ? '<span class="pill demo">DATO DEMO</span>' : '') +
+        '</div><div class="score"><div class="n">' + u + '</div><div class="t">urgenza</div></div></div>' +
+        (s.note ? '<p class="desc">' + esc(s.note) + '</p>' : '') +
+        '<div class="row-actions">' +
+        '<button class="btn small" data-script="' + s.id + '">Genera Script Contatto Proprietario</button>' +
+        '<button class="btn small gold" data-pred="' + s.id + '">Invia al Predittore</button>' +
+        (src ? '<a class="btn small ghost" href="' + src + '" target="_blank" rel="noopener">Apri fonte ufficiale ↗</a>' : '') +
+        (s.demo ? '' : '<button class="btn small danger" data-del="' + s.id + '">Elimina</button>') +
+        '</div></article>';
+    }).join("");
+    $("signalList").innerHTML = html || '<div class="card note">Nessun segnale con questi filtri.</div>';
+    renderKpis();
+  }
+  ["fDist", "fType", "fScore", "fSort"].forEach(function (id) { $(id).addEventListener("input", renderSignals); });
+
+  function findSignal(id) { return state.signals.filter(function (s) { return s.id === id; })[0]; }
+
+  function buildScript(s) {
+    var st = studioName();
+    var obj = s.title.replace(/\s+—.*$/, "");
+    var head, body;
+    if (s.type === "A") {
+      head = "Oggetto: asta pubblica — " + obj + ", " + s.place;
+      body = "Gentile Signora, egregio Signor [Nome],\n\n" +
+        "abbiamo visto l'avviso d'asta relativo a " + obj + " a " + s.place + (s.date ? " (data indicata: " + fmtDate(s.date) + ")" : "") + ".\n" +
+        "Un'asta ha regole e tempi propri: condizioni d'incanto, eventuali oneri iscritti e termini di pagamento. Possiamo aiutarla a leggere la documentazione, a verificare l'estratto del registro fondiario e a capire se il prezzo ottenibile con una vendita sul mercato libero sarebbe più favorevole.\n\n" +
+        "Se le fa piacere, le proponiamo un incontro di 20 minuti: [data 1] oppure [data 2].";
+    } else if (s.type === "B") {
+      head = "Oggetto: liquidazione — " + obj;
+      body = "Gentili Signore, egregi Signori,\n\n" +
+        "abbiamo preso visione della pubblicazione relativa alla liquidazione di [società] a " + s.place + ".\n" +
+        "Se tra gli attivi vi sono immobili, una vendita ordinata e documentata tutela il valore per soci e creditori: dossier completo (registro fondiario, eventuali ipoteche, situazione energetica), prezzo coerente con le medie del distretto e acquirenti già qualificati.\n\n" +
+        "Se lo ritenete utile, possiamo presentarvi in 20 minuti come imposteremmo la vendita: [data 1] oppure [data 2].";
+    } else if (s.type === "C") {
+      head = "Oggetto: domanda di costruzione — " + s.place;
+      body = "Gentile Signora, egregio Signor [Nome],\n\n" +
+        "abbiamo visto la pubblicazione della domanda di costruzione a " + s.place + ".\n" +
+        "Chi costruisce o ristruttura spesso valuta anche cosa fare dell'immobile attuale, oppure pensa già alla vendita o alla locazione delle nuove unità. Possiamo darle una stima realistica basata sulle medie del distretto e dirle quali documenti preparare per tempo.\n\n" +
+        "Se le fa piacere, le proponiamo un breve incontro: [data 1] oppure [data 2].";
+    } else {
+      head = "Oggetto: la vendita del suo immobile a " + s.place;
+      body = "Gentile Signora, egregio Signor [Nome],\n\n" +
+        "abbiamo notato il suo annuncio per " + obj + " a " + s.place + (s.days ? ", online da " + s.days + " giorni" : "") + (s.drop ? " e con un ribasso del " + String(s.drop).replace(".", ",") + "%" : "") + ".\n" +
+        "Quando un immobile resta a lungo sul mercato, di solito il problema non è l'immobile: è il prezzo di partenza, la presentazione o la selezione degli interessati. In Ticino l'offerta è ampia e gli acquirenti confrontano molto.\n" +
+        "Possiamo mostrarle, dati alla mano, dove si colloca il suo prezzo rispetto alla media del distretto e come prepareremmo un dossier completo per chiudere in tempi ragionevoli senza svendere.\n\n" +
+        "Se le fa piacere, le proponiamo un incontro di 20 minuti: [data 1] oppure [data 2].";
+    }
+    return head + "\n\n" + body + "\n\nCordiali saluti\n" + st + "\n\n[Risposta via email gradita]";
+  }
+
+  $("signalList").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.script) {
+      var s = findSignal(b.dataset.script); if (!s) return;
+      $("scriptOut").textContent = buildScript(s);
+      $("scriptCard").style.display = "block";
+      $("scriptCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (b.dataset.pred) {
+      var s2 = findSignal(b.dataset.pred); if (!s2) return;
+      $("pDist").value = s2.dist;
+      $("pKind").value = /casa/i.test(s2.title) ? "casa" : "appartamento";
+      $("pLabel").value = (s2.demo ? "DEMO · " : "") + s2.title;
+      if (s2.price) $("pPrice").value = s2.price;
+      if (s2.m2) $("pM2").value = s2.m2;
+      calcPred();
+      showTab("pred");
+      toast(s2.price ? "Segnale caricato nel Predittore" : "Segnale caricato: inserisci prezzo e affitto stimato");
+    } else if (b.dataset.del) {
+      state.signals = state.signals.filter(function (x) { return x.id !== b.dataset.del; });
+      save(); renderSignals();
+    }
+  });
+  $("copyScript").addEventListener("click", function () {
+    var txt = $("scriptOut").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast("Testo copiato"); }, function () { toast("Copia non riuscita: seleziona il testo"); });
+    else toast("Seleziona il testo e copialo");
+  });
+  $("addSignal").addEventListener("click", function () {
+    var title = $("nTitle").value.trim();
+    if (!title) { toast("Indica l'oggetto del segnale"); return; }
+    state.signals.push({ id: uid(), demo: false, type: $("nType").value, dist: $("nDist").value, place: $("nPlace").value.trim() || $("nDist").value, title: title,
+      price: num($("nPrice").value), m2: num($("nM2").value), days: num($("nDays").value), drop: num($("nDrop").value), date: $("nDate").value, note: $("nNote").value.trim(), created: todayIso() });
+    ["nTitle", "nPrice", "nM2", "nNote", "nPlace", "nDate"].forEach(function (id) { $(id).value = ""; });
+    $("nDays").value = 0; $("nDrop").value = 0;
+    save(); renderSignals(); toast("Segnale aggiunto al Radar");
+  });
+
+  /* ================= TAB 2: PREDITTORE ================= */
+  function tuiRate(years) { for (var i = 0; i < TUI.length; i++) { if (years <= TUI[i][0]) return TUI[i][1]; } return 4; }
+  var lastPred = null;
+  function calcPred() {
+    var dist = $("pDist").value, kind = $("pKind").value;
+    var price = num($("pPrice").value), m2 = num($("pM2").value), reno = num($("pReno").value), rent = num($("pRent").value);
+    var years = num($("pYears").value), buy = num($("pBuy").value);
+    var ltv = num($("pLtv").value) / 100, rate = num($("pRate").value) / 100, maint = num($("pMaint").value) / 100;
+    var bench = BENCH[dist] ? BENCH[dist][kind] : null;
+    var ppm = m2 > 0 ? price / m2 : NaN;
+    var dev = bench && isFinite(ppm) ? (ppm - bench) / bench * 100 : NaN;
+    var light = !isFinite(dev) ? "" : (dev <= -8 ? "verde" : (dev <= 8 ? "giallo" : "rosso"));
+    document.querySelectorAll("#semaforo .luce").forEach(function (l) { l.classList.toggle("on", l.dataset.k === light); });
+    var total = price + reno;
+    var annual = rent * 12;
+    var gross = total > 0 ? annual / total * 100 : NaN;
+    var interest = total * ltv * rate;
+    var maintCost = total * maint;
+    var net = total > 0 ? (annual - interest - maintCost) / total * 100 : NaN;
+    var equity = total * (1 - ltv);
+    var netEquity = equity > 0 ? (annual - interest - maintCost) / equity * 100 : NaN;
+    var tr = tuiRate(years);
+    var gain = buy > 0 ? price - buy : NaN;
+    var tui = isFinite(gain) ? Math.max(0, gain) * tr / 100 : NaN;
+    var comm = price * 0.03;
+    var commVat = comm * 1.081;
+    lastPred = { dist: dist, kind: kind, label: $("pLabel").value, price: price, m2: m2, rooms: $("pRooms").value, reno: reno, rent: rent, years: years, buy: buy, ltv: ltv, rate: rate, maint: maint,
+      bench: bench, ppm: ppm, dev: dev, light: light, total: total, annual: annual, gross: gross, interest: interest, maintCost: maintCost, net: net, equity: equity, netEquity: netEquity, tr: tr, gain: gain, tui: tui, comm: comm, commVat: commVat };
+    var lightTxt = light === "verde" ? "Sottoprezzo" : light === "giallo" ? "In linea" : light === "rosso" ? "Fuori mercato" : "Media non disponibile";
+    $("predResults").innerHTML =
+      res("Semaforo", lightTxt, isFinite(dev) ? "scostamento " + (dev > 0 ? "+" : "") + pct(dev, 1) : (bench ? "" : "media case non pubblicata per questo distretto")) +
+      res("Prezzo al m²", isFinite(ppm) ? chf(ppm) : "—", bench ? "media " + chf(bench) + "/m²" : "") +
+      res("Rendimento lordo", pct(gross), "affitto annuo " + chf(annual) + " / costo totale " + chf(total)) +
+      res("Rendimento netto", pct(net), "dopo interessi " + chf(interest) + " e manutenzione " + chf(maintCost)) +
+      res("Rendimento sul capitale proprio", pct(netEquity), "capitale proprio " + chf(equity)) +
+      res("Aliquota TUI venditore", tr + "%", "possesso " + years + (years === 1 ? " anno" : " anni")) +
+      res("Stima TUI (indicativa)", isFinite(tui) ? chf(tui) : "inserisci prezzo d'acquisto", isFinite(gain) ? "utile lordo " + chf(gain) + " prima delle deduzioni" : "utile = prezzo − valore d'investimento") +
+      res("Provvigione 3%", chf(comm), "uso locale TI; + IVA 8,1% = " + chf(commVat)) +
+      res("Costo totale investitore", chf(total), "prezzo + ristrutturazione");
+    $("benchNote").textContent = BENCH_SRC + " Le medie sono valori indicativi per distretto/città, non una valutazione del singolo immobile. Rendimento netto prima di imposte e ammortamento. TUI: stima indicativa sull'aliquota per durata di proprietà; l'importo effettivo dipende dalle deduzioni ammesse (art. 134 LT) ed è stabilito dall'autorità fiscale.";
+  }
+  function res(l, v, n) { return '<div class="res"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div>' + (n ? '<div class="n">' + esc(n) + '</div>' : '') + '</div>'; }
+  ["pDist", "pKind", "pLabel", "pPrice", "pM2", "pRooms", "pRent", "pReno", "pYears", "pBuy", "pLtv", "pRate", "pMaint"].forEach(function (id) { $(id).addEventListener("input", calcPred); });
+
+  /* ---------- Stampa ---------- */
+  function printHtml(html) {
+    $("printRoot").innerHTML = html;
+    setTimeout(function () { window.print(); }, 80);
+  }
+  function printHead(sub) {
+    return '<div class="p-head"><div><div class="p-brand">Immobiliare Flor · Ticino</div><h1>' + esc(studioName()) + '</h1><div>' + esc(sub) + '</div></div><div style="text-align:right;">Data: ' + fmtDate(todayIso()) + '<br><span class="small">Documento dimostrativo</span></div></div>';
+  }
+  function printFoot() { return '<p class="small" style="margin-top:18px;border-top:1px solid #C5A567;padding-top:6px;">Documento generato localmente nel browser. Calcoli indicativi: non sostituiscono perizia, atto notarile o decisione dell\'autorità fiscale. Dati dimostrativi se contrassegnati DEMO.</p>'; }
+
+  $("printDeal").addEventListener("click", function () {
+    calcPred(); var p = lastPred;
+    var lightTxt = p.light === "verde" ? "SOTTOPREZZO" : p.light === "giallo" ? "IN LINEA" : p.light === "rosso" ? "FUORI MERCATO" : "N.D.";
+    var rows = [
+      ["Riferimento", p.label || "—"], ["Distretto", p.dist], ["Tipo", p.kind], ["Locali", p.rooms], ["Superficie", p.m2 + " m²"],
+      ["Prezzo richiesto", chf(p.price)], ["Prezzo al m²", isFinite(p.ppm) ? chf(p.ppm) : "—"], ["Media di mercato", p.bench ? chf(p.bench) + "/m²" : "non disponibile"],
+      ["Scostamento", isFinite(p.dev) ? (p.dev > 0 ? "+" : "") + pct(p.dev, 1) : "—"], ["Semaforo", lightTxt],
+      ["Budget ristrutturazione", chf(p.reno)], ["Costo totale", chf(p.total)], ["Affitto mensile stimato", chf(p.rent)],
+      ["Rendimento lordo", pct(p.gross)], ["Ipotesi finanziamento", pct(p.ltv * 100, 0) + " al " + pct(p.rate * 100)], ["Interessi annui stimati", chf(p.interest)],
+      ["Manutenzione + riserva", pct(p.maint * 100, 1) + " = " + chf(p.maintCost)], ["Rendimento netto", pct(p.net)], ["Rendimento sul capitale proprio", pct(p.netEquity)],
+      ["Anni di possesso del venditore", String(p.years)], ["Aliquota TUI", p.tr + "%"], ["Stima TUI indicativa", isFinite(p.tui) ? chf(p.tui) : "prezzo d'acquisto non indicato"],
+      ["Provvigione mediazione 3% (uso locale TI)", chf(p.comm) + " + IVA 8,1% = " + chf(p.commVat)]
+    ];
+    printHtml(printHead("Scheda Affare & Rendimento") + '<table>' + rows.map(function (r) { return '<tr><th style="width:45%">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join("") + '</table><p class="small">' + esc(BENCH_SRC) + ' Soglie semaforo (convenzione demo): sottoprezzo ≤ −8%, in linea tra −8% e +8%, fuori mercato > +8%.</p>' + printFoot());
+  });
+
+  /* ================= TAB 3: VERBALE ================= */
+  var sigs = {};
+  function setupSig(id) {
+    var c = $(id), ctx = c.getContext("2d"), drawing = false, last = null, dirty = false;
+    function resize() {
+      var data = dirty ? c.toDataURL() : null;
+      var r = c.getBoundingClientRect(); var ratio = window.devicePixelRatio || 1;
+      c.width = Math.max(1, Math.round(r.width * ratio)); c.height = Math.max(1, Math.round(r.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#141414";
+      if (data) { var img = new Image(); img.onload = function () { ctx.drawImage(img, 0, 0, r.width, r.height); }; img.src = data; }
+    }
+    function pos(e) { var r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    c.addEventListener("pointerdown", function (e) { drawing = true; dirty = true; last = pos(e); c.setPointerCapture(e.pointerId); e.preventDefault(); });
+    c.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; e.preventDefault(); });
+    function end() { drawing = false; }
+    c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end); c.addEventListener("pointerleave", end);
+    window.addEventListener("resize", resize);
+    sigs[id] = { canvas: c, resize: resize, clear: function () { ctx.clearRect(0, 0, c.width, c.height); dirty = false; }, dirty: function () { return dirty; }, set: function (d) { ctx.clearRect(0, 0, c.width, c.height); dirty = false; if (d) { var img = new Image(); img.onload = function () { var r = c.getBoundingClientRect(); ctx.drawImage(img, 0, 0, r.width, r.height); dirty = true; }; img.src = d; } } };
+    setTimeout(resize, 0);
+  }
+  document.querySelectorAll("[data-clear]").forEach(function (b) { b.addEventListener("click", function () { sigs[b.dataset.clear].clear(); }); });
+
+  function lifeOptions(sel) {
+    return LIFE.map(function (l) { return '<option value="' + esc(l[0]) + '"' + (l[0] === sel ? " selected" : "") + '>' + esc(l[0]) + " · " + l[1] + " anni</option>"; }).join("");
+  }
+  function quotaOf(it) {
+    var life = num(it.life), age = num(it.age), cost = num(it.cost);
+    if (it.state !== "danno") return { tenant: 0, share: 0, txt: it.state === "usura" ? "Normale usura: a carico del locatore" : "Nessun danno rilevato" };
+    if (life <= 0) return { tenant: 0, share: 0, txt: "Durata di vita mancante" };
+    var share = Math.max(0, (life - age) / life);
+    return { tenant: cost * share, share: share, txt: share === 0 ? "Durata di vita superata: a carico del locatore" : "Quota residua " + pct(share * 100, 1) };
+  }
+  function renderRooms() {
+    var rooms = state.verb.rooms;
+    $("rooms").innerHTML = rooms.map(function (r) {
+      return '<div class="room" data-room="' + r.id + '"><div class="room-h"><span>' + esc(r.name) + '</span><span class="note">' + r.items.length + ' voci</span></div><div class="room-b">' +
+        r.items.map(function (it) {
+          var q = quotaOf(it);
+          return '<div class="item" data-item="' + it.id + '"><div class="item-grid">' +
+            '<div><label class="f">Componente</label><select data-f="comp">' + lifeOptions(it.comp) + '</select></div>' +
+            '<div><label class="f">Stato</label><select data-f="state"><option value="ok"' + (it.state === "ok" ? " selected" : "") + '>In ordine</option><option value="usura"' + (it.state === "usura" ? " selected" : "") + '>Normale usura</option><option value="danno"' + (it.state === "danno" ? " selected" : "") + '>Danno oltre l\'usura</option></select></div>' +
+            '<div><label class="f">Vita (anni)</label><input type="number" data-f="life" min="0" value="' + it.life + '"></div>' +
+            '<div><label class="f">Età (anni)</label><input type="number" data-f="age" min="0" step="0.5" value="' + it.age + '"></div>' +
+            '<div><label class="f">Costo sostituzione (CHF)</label><input type="number" data-f="cost" min="0" value="' + it.cost + '"></div>' +
+            '<div><label class="f">Foto</label><input type="file" accept="image/*" capture="environment" data-photo="1"></div>' +
+            '</div><div class="quota" data-q="' + it.id + '">' + esc(q.txt) + ' · <b>A carico conduttore: ' + chf(q.tenant, 2) + '</b></div>' +
+            '<div class="photos">' + (it.photos || []).map(function (p, i) { return '<img src="' + p + '" alt="Foto" data-rmphoto="' + i + '" title="Tocca per rimuovere">'; }).join("") + '</div>' +
+            '<div class="row-actions"><button class="btn small danger" data-delitem="' + it.id + '">Rimuovi voce</button></div></div>';
+        }).join("") +
+        '<div class="row-actions"><button class="btn small ghost" data-additem="' + r.id + '">+ Voce</button><button class="btn small danger" data-delroom="' + r.id + '">Rimuovi locale</button></div>' +
+        '</div></div>';
+    }).join("");
+    renderVerbSummary();
+  }
+  function findItem(itemId) {
+    var out = null;
+    state.verb.rooms.forEach(function (r) { r.items.forEach(function (it) { if (it.id === itemId) out = { room: r, item: it }; }); });
+    return out;
+  }
+  function renderVerbSummary() {
+    var tot = 0, dmg = 0, usura = 0;
+    state.verb.rooms.forEach(function (r) { r.items.forEach(function (it) { tot += quotaOf(it).tenant; if (it.state === "danno") dmg++; if (it.state === "usura") usura++; }); });
+    $("verbSummary").innerHTML = res("Danni oltre l'usura", String(dmg), "") + res("Voci in normale usura", String(usura), "a carico del locatore") + res("Totale a carico del conduttore", chf(tot, 2), "indicativo");
+  }
+  $("rooms").addEventListener("input", function (e) {
+    var itemEl = e.target.closest("[data-item]"); if (!itemEl || !e.target.dataset.f) return;
+    var f = findItem(itemEl.dataset.item); if (!f) return;
+    var k = e.target.dataset.f;
+    if (k === "comp") { f.item.comp = e.target.value; var l = LIFE.filter(function (x) { return x[0] === e.target.value; })[0]; if (l) { f.item.life = l[1]; var li = itemEl.querySelector('[data-f="life"]'); if (li) li.value = l[1]; } }
+    else if (k === "state") f.item.state = e.target.value;
+    else f.item[k] = num(e.target.value);
+    var q = quotaOf(f.item);
+    var qEl = itemEl.querySelector("[data-q]"); if (qEl) qEl.innerHTML = esc(q.txt) + " · <b>A carico conduttore: " + chf(q.tenant, 2) + "</b>";
+    renderVerbSummary(); save();
+  });
+  $("rooms").addEventListener("change", function (e) {
+    if (!e.target.dataset.photo) return;
+    var itemEl = e.target.closest("[data-item]"); var f = findItem(itemEl.dataset.item); if (!f) return;
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 800, w = img.width, h = img.height;
+        if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        f.item.photos = f.item.photos || []; f.item.photos.push(cv.toDataURL("image/jpeg", 0.7));
+        save(); renderRooms();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  $("rooms").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.dataset.rmphoto != null && t.closest("[data-item]")) {
+      var f = findItem(t.closest("[data-item]").dataset.item); if (f) { f.item.photos.splice(Number(t.dataset.rmphoto), 1); save(); renderRooms(); }
+      return;
+    }
+    var b = t.closest("button"); if (!b) return;
+    if (b.dataset.additem) { var r = state.verb.rooms.filter(function (x) { return x.id === b.dataset.additem; })[0]; if (r) { r.items.push(mkItem(LIFE[0][0], LIFE[0][1])); save(); renderRooms(); } }
+    else if (b.dataset.delitem) { state.verb.rooms.forEach(function (r) { r.items = r.items.filter(function (it) { return it.id !== b.dataset.delitem; }); }); save(); renderRooms(); }
+    else if (b.dataset.delroom) { state.verb.rooms = state.verb.rooms.filter(function (r) { return r.id !== b.dataset.delroom; }); save(); renderRooms(); }
+  });
+  $("addRoom").addEventListener("click", function () {
+    var name = prompt("Nome del locale", "Locale"); if (!name) return;
+    state.verb.rooms.push({ id: uid(), name: name.trim(), items: [mkItem(LIFE[0][0], LIFE[0][1])] }); save(); renderRooms();
+  });
+  ["vType", "vDate", "vStart"].forEach(function (id) { $(id).addEventListener("change", function () { state.verb[id] = this.value; save(); }); });
+
+  function verbData() {
+    return { type: $("vType").value, date: $("vDate").value, addr: $("vAddr").value, tenant: $("vTenant").value, land: $("vLand").value, start: $("vStart").value,
+      ele: $("mEle").value, water: $("mWater").value, heat: $("mHeat").value, keys: $("mKeys").value, obs: $("vObs").value,
+      sigT: sigs.sigTenant.dirty() ? sigs.sigTenant.canvas.toDataURL("image/png") : "", sigL: sigs.sigLand.dirty() ? sigs.sigLand.canvas.toDataURL("image/png") : "" };
+  }
+  function stateLabel(s) { return s === "danno" ? "Danno oltre l'usura" : s === "usura" ? "Normale usura" : "In ordine"; }
+  $("printVerb").addEventListener("click", function () {
+    var v = verbData(); var tot = 0; var photos = [];
+    var body = state.verb.rooms.map(function (r) {
+      return '<h3 style="margin:12px 0 4px;">' + esc(r.name) + '</h3><table><tr><th>Componente</th><th>Stato</th><th>Vita</th><th>Età</th><th>Costo</th><th>Quota conduttore</th></tr>' +
+        r.items.map(function (it) { var q = quotaOf(it); tot += q.tenant; (it.photos || []).forEach(function (p) { photos.push({ p: p, n: r.name + " — " + it.comp }); });
+          return '<tr><td>' + esc(it.comp) + '</td><td>' + stateLabel(it.state) + '</td><td>' + it.life + '</td><td>' + it.age + '</td><td>' + chf(num(it.cost), 2) + '</td><td>' + chf(q.tenant, 2) + '</td></tr>'; }).join("") + '</table>';
+    }).join("");
+    var html = printHead("Verbale di " + v.type) +
+      '<table><tr><th>Data</th><td>' + fmtDate(v.date) + '</td><th>Oggetto</th><td>' + esc(v.addr) + '</td></tr>' +
+      '<tr><th>Conduttore</th><td>' + esc(v.tenant) + '</td><th>Locatore</th><td>' + esc(v.land) + '</td></tr>' +
+      '<tr><th>Inizio locazione</th><td>' + fmtDate(v.start) + '</td><th>Chiavi</th><td>' + esc(v.keys || "—") + '</td></tr>' +
+      '<tr><th>Contatori</th><td colspan="3">Elettricità: ' + esc(v.ele || "—") + ' · Acqua: ' + esc(v.water || "—") + ' · Riscaldamento: ' + esc(v.heat || "—") + '</td></tr></table>' +
+      body + '<p><strong>Totale indicativo a carico del conduttore: ' + chf(tot, 2) + '</strong></p>' +
+      (photos.length ? '<h3>Foto</h3><div class="photos">' + photos.map(function (x) { return '<figure style="display:inline-block;margin:4px;"><img src="' + x.p + '" alt=""><figcaption class="small">' + esc(x.n) + '</figcaption></figure>'; }).join("") + '</div>' : '') +
+      (v.obs ? '<h3>Osservazioni</h3><p>' + esc(v.obs).replace(/\n/g, "<br>") + '</p>' : '') +
+      '<div style="display:flex;gap:40px;margin-top:24px;"><div style="flex:1;">Conduttore<br>' + (v.sigT ? '<img class="sig-img" src="' + v.sigT + '" alt="Firma">' : '<div style="height:70px;"></div>') + '<div style="border-top:1px solid #000;">' + esc(v.tenant) + '</div></div>' +
+      '<div style="flex:1;">Locatore / rappresentante<br>' + (v.sigL ? '<img class="sig-img" src="' + v.sigL + '" alt="Firma">' : '<div style="height:70px;"></div>') + '<div style="border-top:1px solid #000;">' + esc(v.land) + '</div></div></div>' +
+      '<p class="small">Quote calcolate sulla tabella paritetica della durata di vita (valori indicativi). Alla restituzione il locatore deve verificare lo stato e comunicare subito al conduttore i difetti di cui questi risponde (art. 267a CO).</p>' + printFoot();
+    printHtml(html);
+  });
+  $("saveVerb").addEventListener("click", function () {
+    var v = verbData(); var tot = 0;
+    state.verb.rooms.forEach(function (r) { r.items.forEach(function (it) { tot += quotaOf(it).tenant; }); });
+    state.verbs.push({ id: uid(), date: v.date, type: v.type, addr: v.addr, tenant: v.tenant, total: tot, rooms: JSON.parse(JSON.stringify(state.verb.rooms)) });
+    save(); renderSavedVerbs(); toast("Verbale salvato in archivio locale");
+  });
+  function renderSavedVerbs() {
+    var rows = state.verbs.map(function (v) { return '<tr><td>' + fmtDate(v.date) + '</td><td>' + esc(v.type) + '</td><td>' + esc(v.addr) + '</td><td>' + esc(v.tenant) + '</td><td>' + chf(v.total, 2) + '</td><td><button class="btn small danger" data-delverb="' + v.id + '">Elimina</button></td></tr>'; }).join("");
+    $("savedVerbs").innerHTML = '<tr><th>Data</th><th>Tipo</th><th>Oggetto</th><th>Conduttore</th><th>Quota conduttore</th><th></th></tr>' + (rows || '<tr><td colspan="6" class="note">Nessun verbale salvato.</td></tr>');
+  }
+  $("savedVerbs").addEventListener("click", function (e) { var b = e.target.closest("[data-delverb]"); if (!b) return; state.verbs = state.verbs.filter(function (v) { return v.id !== b.dataset.delverb; }); save(); renderSavedVerbs(); });
+
+  /* ================= TAB 4: ARCHIVIO ================= */
+  var CHECKS = [
+    ["mandato", "Mandato di mediazione scritto (art. 412 CO)"],
+    ["rfd", "Estratto registro fondiario (dati pubblici: proprietario, servitù, oneri)"],
+    ["rfdPegni", "Estratto completo con pegni/ipoteche (proprietario o mandatario con procura)"],
+    ["cece", "CECE — certificato energetico (utile al dossier; in Ticino non risulta obbligatorio per la vendita)"],
+    ["ipo", "Situazione ipotecaria / debito residuo"],
+    ["ppp", "Verbali e regolamento PPP (se proprietà per piani)"],
+    ["lafe", "Verifica LAFE / Lex Koller per acquirenti persone all'estero"],
+    ["tui", "Stima TUI per il venditore (durata di proprietà)"]
+  ];
+  function renderDossiers() {
+    $("dossierList").innerHTML = state.dossiers.map(function (d) {
+      var done = CHECKS.filter(function (c) { return d.checks && d.checks[c[0]]; }).length;
+      var nv = state.visits.filter(function (v) { return v.dos === d.id; }).length;
+      return '<div class="card" data-dos="' + d.id + '"><div class="signal-head"><div><h3 style="margin:0;">' + esc(d.map) + ' · ' + esc(d.com) + (d.demo ? ' <span class="pill demo">DATO DEMO</span>' : '') + '</h3>' +
+        '<div class="meta">Mandante: ' + esc(d.owner || "—") + ' · Mandato: ' + fmtDate(d.mand) + ' · ' + esc(d.excl) + (d.price ? ' · ' + chf(d.price) : '') + ' · Visite registrate: ' + nv + '</div></div>' +
+        '<div class="score"><div class="n">' + done + '/' + CHECKS.length + '</div><div class="t">dossier</div></div></div>' +
+        CHECKS.map(function (c) { return '<label class="check"><input type="checkbox" data-check="' + c[0] + '"' + (d.checks && d.checks[c[0]] ? " checked" : "") + '> ' + esc(c[1]) + '</label>'; }).join("") +
+        '<div class="row-actions"><button class="btn small danger" data-deldos="' + d.id + '">Elimina dossier</button></div></div>';
+    }).join("") || '<div class="card note">Nessun dossier.</div>';
+    var opts = state.dossiers.map(function (d) { return '<option value="' + d.id + '">' + esc(d.map + " · " + d.com) + '</option>'; }).join("");
+    $("viDos").innerHTML = opts || '<option value="">—</option>';
+  }
+  $("dossierList").addEventListener("change", function (e) {
+    if (!e.target.dataset.check) return;
+    var card = e.target.closest("[data-dos]"); var d = state.dossiers.filter(function (x) { return x.id === card.dataset.dos; })[0];
+    if (d) { d.checks = d.checks || {}; d.checks[e.target.dataset.check] = e.target.checked; save(); renderDossiers(); renderVisits(); }
+  });
+  $("dossierList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-deldos]"); if (!b) return;
+    if (!confirm("Eliminare il dossier e le sue visite?")) return;
+    state.dossiers = state.dossiers.filter(function (d) { return d.id !== b.dataset.deldos; });
+    state.visits = state.visits.filter(function (v) { return v.dos !== b.dataset.deldos; });
+    save(); renderDossiers(); renderVisits();
+  });
+  $("addDossier").addEventListener("click", function () {
+    var m = $("dMap").value.trim(); if (!m) { toast("Indica il mappale"); return; }
+    state.dossiers.push({ id: uid(), demo: false, map: m, com: $("dCom").value.trim(), owner: $("dOwner").value.trim(), mand: $("dMand").value, excl: $("dExcl").value, price: num($("dPrice").value), checks: {} });
+    ["dMap", "dCom", "dOwner", "dMand", "dPrice"].forEach(function (id) { $(id).value = ""; });
+    save(); renderDossiers(); renderVisits(); toast("Dossier creato");
+  });
+  function dosLabel(id) { var d = state.dossiers.filter(function (x) { return x.id === id; })[0]; return d ? d.map + " · " + d.com : "—"; }
+  function renderVisits() {
+    var rows = state.visits.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).map(function (v) {
+      return '<tr><td>' + fmtDate(v.date) + '</td><td>' + esc(dosLabel(v.dos)) + '</td><td>' + esc(v.name) + (v.demo ? ' <span class="pill demo">DEMO</span>' : '') + '</td><td>' + esc(v.contact) + '</td><td>' + esc(v.agent) + '</td><td>' + (v.signed ? '<span class="ok">Firmata</span>' : 'Non firmata') + '</td><td>' + esc(v.note) + '</td><td><button class="btn small danger" data-delvis="' + v.id + '">Elimina</button></td></tr>';
+    }).join("");
+    $("visitTable").innerHTML = '<tr><th>Data</th><th>Dossier</th><th>Interessato</th><th>Contatto</th><th>Accompagnato da</th><th>Conferma</th><th>Nota</th><th></th></tr>' + (rows || '<tr><td colspan="8" class="note">Nessuna visita registrata.</td></tr>');
+  }
+  $("visitTable").addEventListener("click", function (e) { var b = e.target.closest("[data-delvis]"); if (!b) return; state.visits = state.visits.filter(function (v) { return v.id !== b.dataset.delvis; }); save(); renderVisits(); renderDossiers(); });
+  $("addVisit").addEventListener("click", function () {
+    var n = $("viName").value.trim(); if (!n) { toast("Indica l'interessato"); return; }
+    if (!$("viDos").value) { toast("Crea prima un dossier"); return; }
+    state.visits.push({ id: uid(), demo: false, dos: $("viDos").value, name: n, contact: $("viContact").value.trim(), date: $("viDate").value || todayIso(), agent: $("viAgent").value.trim(), note: $("viNote").value.trim(), signed: $("viSign").checked });
+    ["viName", "viContact", "viNote"].forEach(function (id) { $(id).value = ""; }); $("viSign").checked = false;
+    save(); renderVisits(); renderDossiers(); toast("Visita registrata");
+  });
+  $("printVisits").addEventListener("click", function () {
+    var rows = state.visits.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).map(function (v) {
+      return '<tr><td>' + fmtDate(v.date) + '</td><td>' + esc(dosLabel(v.dos)) + '</td><td>' + esc(v.name) + '</td><td>' + esc(v.contact) + '</td><td>' + esc(v.agent) + '</td><td>' + (v.signed ? "Firmata" : "Non firmata") + '</td><td>' + esc(v.note) + '</td></tr>';
+    }).join("");
+    printHtml(printHead("Registro Visite") + '<table><tr><th>Data</th><th>Dossier</th><th>Interessato</th><th>Contatto</th><th>Accompagnato da</th><th>Conferma</th><th>Nota</th></tr>' + rows + '</table><p class="small">Il registro documenta quali interessati sono stati messi in contatto con l\'immobile tramite lo studio (mediazione, art. 412–413 CO).</p>' + printFoot());
+  });
+
+  /* ---------- Backup ---------- */
+  $("expJson").addEventListener("click", function () { download("backup-" + studioName().toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + todayIso() + ".json", JSON.stringify(state, null, 2), "application/json"); });
+  $("impJson").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var obj = JSON.parse(r.result);
+        if (!obj || !Array.isArray(obj.signals) || !Array.isArray(obj.dossiers)) throw new Error("formato");
+        if (!confirm("Sostituire i dati attuali con il backup?")) return;
+        state = obj; state.visits = state.visits || []; state.verbs = state.verbs || []; state.verb = state.verb || defaultState().verb;
+        save(); initAll(); toast("Backup ripristinato");
+      } catch (e) { toast("File non valido: backup non ripristinato"); }
+    };
+    r.readAsText(f); this.value = "";
+  });
+  $("expCsvD").addEventListener("click", function () {
+    var rows = [["Mappale", "Comune", "Mandante", "Data mandato", "Tipo", "Prezzo CHF", "Checklist completata", "Demo"]];
+    state.dossiers.forEach(function (d) { rows.push([d.map, d.com, d.owner, d.mand, d.excl, d.price, CHECKS.filter(function (c) { return d.checks && d.checks[c[0]]; }).length + "/" + CHECKS.length, d.demo ? "sì" : "no"]); });
+    download("dossier-" + todayIso() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
+  });
+  $("expCsvV").addEventListener("click", function () {
+    var rows = [["Data", "Dossier", "Interessato", "Contatto", "Accompagnato da", "Conferma firmata", "Nota", "Demo"]];
+    state.visits.forEach(function (v) { rows.push([v.date, dosLabel(v.dos), v.name, v.contact, v.agent, v.signed ? "sì" : "no", v.note, v.demo ? "sì" : "no"]); });
+    download("visite-" + todayIso() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
+  });
+  $("resetDemo").addEventListener("click", function () {
+    if (!confirm("Ripristinare i dati demo? I dati inseriti in questo browser verranno cancellati.")) return;
+    state = defaultState(); save(); initAll(); toast("Dati demo ripristinati");
+  });
+
+  /* ---------- Init ---------- */
+  function initAll() {
+    $("studioName").value = state.studio || "";
+    applyStudio();
+    renderSignals();
+    calcPred();
+    $("vType").value = state.verb.type || "Riconsegna (fine locazione)";
+    $("vDate").value = state.verb.vDate || state.verb.date || todayIso();
+    $("vStart").value = state.verb.vStart || "";
+    renderRooms();
+    renderSavedVerbs();
+    renderDossiers();
+    renderVisits();
+    $("viDate").value = todayIso();
+    save();
+  }
+  setupSig("sigTenant"); setupSig("sigLand");
+  initAll();
+  document.querySelector('[data-tab="verb"]').addEventListener("click", function () { setTimeout(function () { sigs.sigTenant.resize(); sigs.sigLand.resize(); }, 50); });
+})();
+</script>
+</body>
+</html>
